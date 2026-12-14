@@ -1,0 +1,654 @@
+id: past-simple-and-past-perfect
+title: "Past Simple and Past Perfect"
+description: "Practice distinguishing chronological past events (Past Simple) from earlier actions completed before another past moment (Past Perfect)."
+level: B1-B2
+order: 1
+notes: |
+  ## Past Simple vs. Past Perfect
+
+  ### 1. Form
+  - **Past Simple**: `V2 / -ed` (affirmative), `did not (didn't) + base verb` (negative), `Did + subject + base verb?` (question).
+  - **Past Perfect**: `had ('d) + past participle (V3)` (affirmative), `had not (hadn't) + V3` (negative), `Had + subject + V3?` (question).
+
+  ### 2. Core Meaning Contrast
+  | Tense | When to Use | Example |
+  | :--- | :--- | :--- |
+  | **Past Simple** | Actions that happened at a specific past time, or **in chronological order** one after another. | *She **opened** the door, **walked** inside, and **turned** on the light.* |
+  | **Past Perfect** | An **earlier past action** ("the past before the past") completed before another past event or time. | *When I **arrived** at the cinema, the film **had already started**.* |
+
+  ### 3. Common Signal Expressions
+  - **Past Perfect**: *by the time, before, after, already, just, never … before, until / till, by + past time (by 2020, by midnight), because (explaining an earlier cause)*.
+  - **Past Simple**: *yesterday, last night/week/year, in 2018, two days ago, then, as soon as (when actions happen immediately one after another)*.
+
+  ### 4. Watch Out!
+  - Do **not** use Past Perfect simply because something happened a long time ago — there must be a later past reference point.
+  - With **before** and **after**, when the sequence is already 100% clear, English speakers sometimes use Past Simple in both clauses (*After he finished, he left*), though **Past Perfect** (*After he had finished, he left*) emphasizes completion before the next step.
+
+tasks:
+  # =========================================================================
+  # PART 1: GAP-FILL (Tasks 1–12)
+  # =========================================================================
+
+  # Task 1
+  - type: gap-fill
+    instruction: "Complete the sentence with the correct form of the verbs in brackets (Past Simple or Past Perfect)."
+    text: "By the time we {1} at the station, the last train {2}."
+    gaps:
+      1:
+        answer: ["arrived"]
+        hint: "arrive"
+      2:
+        answer: ["had left", "'d left", "had already left"]
+        hint: "leave"
+    explanation: >
+      Reaching the station is the main past reference point (**arrived** — Past Simple), while the train's departure happened *before* that moment (**had left** — Past Perfect).
+
+  # Task 2
+  - type: gap-fill
+    instruction: "Complete the sentence with the correct Past Simple or Past Perfect form."
+    text: "Sarah {1} hungry at lunch because she {2} a big breakfast."
+    gaps:
+      1:
+        answer: ["wasn't", "was not"]
+        hint: "not / be"
+      2:
+        answer: ["had eaten", "'d eaten", "had had", "'d had"]
+        hint: "eat"
+    explanation: >
+      Her state at lunchtime is **wasn't** (Past Simple), and the earlier reason completed before lunch is **had eaten** (Past Perfect).
+
+  # Task 3
+  - type: gap-fill
+    instruction: "Choose the correct verb form for each gap."
+    text: "As soon as Liam {1} the alarm, he {2} out of bed and got dressed."
+    gaps:
+      1:
+        answer: ["heard"]
+        choices: ["heard", "had hearing", "was hear", "hears"]
+      2:
+        answer: ["jumped"]
+        choices: ["jumped", "had jumped", "has jumped", "jumping"]
+    explanation: >
+      Actions happening immediately one after another in chronological order use **Past Simple** (*heard → jumped → got dressed*).
+
+  # Task 4
+  - type: gap-fill
+    instruction: "Complete the sentence using Past Simple or Past Perfect."
+    text: "I didn't recognize Elena at first because she {1} her hair short."
+    gaps:
+      1:
+        answer: ["had cut", "'d cut"]
+        hint: "cut"
+    explanation: >
+      Cutting her hair happened *before* the past moment when the speaker saw her, so **had cut** (Past Perfect; irregular: *cut – cut – cut*) is required.
+
+  # Task 5
+  - type: gap-fill
+    instruction: "Complete the short story with the Past Simple or Past Perfect of the verbs in brackets."
+    text: "Last Tuesday, Noah {1} to lock the front door before he {2} for work. Fortunately, nobody {3} into the house while he was away."
+    gaps:
+      1:
+        answer: ["forgot", "had forgotten", "'d forgotten"]
+        hint: "forget"
+      2:
+        answer: ["left"]
+        hint: "leave"
+      3:
+        answer: ["broke", "had broken"]
+        hint: "break"
+    explanation: >
+      Before leaving (**left** — Past Simple), Noah **forgot / had forgotten** to lock up. During his absence, nobody **broke** in.
+
+  # Task 6
+  - type: gap-fill
+    instruction: "Choose the correct time linker and verb form."
+    text: "We couldn't get into the concert {1} we {2} our tickets at home."
+    gaps:
+      1:
+        answer: ["because"]
+        choices: ["because", "until", "by the time", "while"]
+      2:
+        answer: ["had forgotten"]
+        choices: ["had forgotten", "have forgotten", "were forgetting", "forget"]
+    explanation: >
+      **Because** introduces the cause, and **had forgotten** (Past Perfect) shows that leaving the tickets behind happened before arriving at the venue.
+
+  # Task 7
+  - type: gap-fill
+    instruction: "Complete the question and short answer with Past Simple or Past Perfect."
+    text: "'{1} you ever {2} sushi before your trip to Tokyo?' 'No, it {3} my very first time.'"
+    gaps:
+      1:
+        answer: ["Had"]
+        hint: "auxiliary"
+      2:
+        answer: ["tried", "eaten", "had"]
+        hint: "try"
+      3:
+        answer: ["was"]
+        hint: "be"
+    explanation: >
+      Life experience *up to a past point* (*before your trip to Tokyo*) uses **Had + subject + ever + V3** (*Had you ever tried…?*). Describing the trip itself uses Past Simple (**was**).
+
+  # Task 8
+  - type: gap-fill
+    instruction: "Complete the sentence with the correct negative or affirmative verb forms."
+    text: "Maya {1} the book until she {2} the film adaptation."
+    gaps:
+      1:
+        answer: ["didn't read", "did not read", "hadn't read", "had not read"]
+        hint: "not / read"
+      2:
+        answer: ["saw", "had seen", "'d seen"]
+        hint: "see"
+    explanation: >
+      With **until**, both *didn't read / hadn't read … until she saw / had seen* are natural; watching the film came before reading the book.
+
+  # Task 9
+  - type: gap-fill
+    instruction: "Complete the narrative paragraph with Past Simple or Past Perfect."
+    text: "When the detective {1} the office, the safe {2} wide open and all the documents {3}."
+    gaps:
+      1:
+        answer: ["entered"]
+        hint: "enter"
+      2:
+        answer: ["was", "stood"]
+        hint: "be"
+      3:
+        answer: ["had disappeared", "'d disappeared", "had vanished"]
+        hint: "disappear"
+    explanation: >
+      **Entered** and **was** describe what happened and what the detective observed at that moment (Past Simple). **Had disappeared** happened earlier, before the detective arrived (Past Perfect).
+
+  # Task 10
+  - type: gap-fill
+    instruction: "Select the best option for each gap."
+    text: "By 2015, Dr. Patel {1} three medical papers, and a year later she {2} her first national award."
+    gaps:
+      1:
+        answer: ["had published"]
+        choices: ["published", "had published", "has published", "was publishing"]
+      2:
+        answer: ["won"]
+        choices: ["won", "had won", "has won", "wins"]
+    explanation: >
+      *By + past year* (*By 2015*) signals completion before that deadline (**had published**). *A year later* (2016) advances the timeline forward (**won** — Past Simple).
+
+  # Task 11
+  - type: gap-fill
+    instruction: "Complete the sentence with Past Simple or Past Perfect."
+    text: "The garden {1} dry and yellow because it {2} for nearly two months."
+    gaps:
+      1:
+        answer: ["was", "looked"]
+        hint: "be"
+      2:
+        answer: ["hadn't rained", "had not rained"]
+        hint: "not / rain"
+    explanation: >
+      The past state of the garden is **was** (Past Simple), caused by an earlier period lasting up to that time (**hadn't rained** — Past Perfect).
+
+  # Task 12
+  - type: gap-fill
+    instruction: "Complete the sentence with the correct verb forms."
+    text: "After the guests {1}, we {2} the dishes and went straight to bed."
+    gaps:
+      1:
+        answer: ["had left", "'d left", "left"]
+        hint: "leave"
+      2:
+        answer: ["washed"]
+        hint: "wash"
+    explanation: >
+      **Had left** highlights that all the guests departed before we **washed** the dishes and **went** to bed (chronological Past Simple pair).
+
+  # =========================================================================
+  # PART 2: SENTENCE TRANSFORMATION (Tasks 13–22)
+  # =========================================================================
+
+  # Task 13
+  - type: transformation
+    instruction: "Complete the second sentence so that it has a similar meaning to the first, using the word given."
+    prompt: "First the plane took off, and then we arrived at the airport."
+    keyword: "ALREADY"
+    prefix: "By the time we arrived at the airport, the plane"
+    suffix: "."
+    answer:
+      - "had already taken off"
+      - "'d already taken off"
+    explanation: >
+      Since the plane departed before our arrival, use **had already + past participle** (*taken off*).
+
+  # Task 14
+  - type: transformation
+    instruction: "Complete the second sentence using the word given."
+    prompt: "It was Daniel's first time riding a horse."
+    keyword: "NEVER"
+    prefix: "Daniel"
+    suffix: "a horse before."
+    answer:
+      - "had never ridden"
+      - "'d never ridden"
+    explanation: >
+      *It was someone's first time + -ing* transforms into **had never + V3 … before** (*ride – rode – ridden*).
+
+  # Task 15
+  - type: transformation
+    instruction: "Complete the second sentence so that it means the same as the first, using the word given."
+    prompt: "Clara finished her report and then went out for dinner."
+    keyword: "AFTER"
+    prefix: "Clara went out for dinner"
+    suffix: "her report."
+    answer:
+      - "after she had finished"
+      - "after she'd finished"
+      - "after finishing"
+      - "after she finished"
+    explanation: >
+      Finishing the report preceded going out, so **after she had finished** clearly marks the earlier completed action.
+
+  # Task 16
+  - type: transformation
+    instruction: "Complete the second sentence using the word given."
+    prompt: "We ate all the pizza before Ben got here."
+    keyword: "LEFT"
+    prefix: "By the time Ben got here, we"
+    suffix: "any pizza for him."
+    answer:
+      - "hadn't left"
+      - "had not left"
+    explanation: >
+      Eating all the pizza before Ben's arrival means we **hadn't left** (negative Past Perfect of *leave*) any for him.
+
+  # Task 17
+  - type: transformation
+    instruction: "Complete the second sentence using the word given."
+    prompt: "The lights went out a moment after I saved my document."
+    keyword: "JUST"
+    prefix: "I"
+    suffix: "my document when the lights went out."
+    answer:
+      - "had just saved"
+      - "'d just saved"
+    explanation: >
+      **Had just + V3** expresses an action completed a very short time before another past event (*when the lights went out*).
+
+  # Task 18
+  - type: transformation
+    instruction: "Complete the second sentence using the word given."
+    prompt: "He didn't study for the test, so he failed it."
+    keyword: "BECAUSE"
+    prefix: "He failed the test"
+    suffix: "for it."
+    answer:
+      - "because he hadn't studied"
+      - "because he had not studied"
+    explanation: >
+      Failing happened in the past (**failed**), and not studying happened *earlier*, so use **because he hadn't studied**.
+
+  # Task 19
+  - type: transformation
+    instruction: "Complete the second sentence using the word given."
+    prompt: "First they sold their flat, and then they moved to Madrid."
+    keyword: "UNTIL"
+    prefix: "They didn't move to Madrid"
+    suffix: "their flat."
+    answer:
+      - "until they had sold"
+      - "until they'd sold"
+      - "until they sold"
+    explanation: >
+      **Didn't + verb + until + Past Perfect** (*until they had sold*) emphasizes that selling the flat had to be completed before moving.
+
+  # Task 20
+  - type: transformation
+    instruction: "Complete the second sentence using the word given."
+    prompt: "When I checked my pocket, my keys weren't there anymore."
+    keyword: "LOST"
+    prefix: "When I checked my pocket, I realized I"
+    suffix: "my keys."
+    answer:
+      - "had lost"
+      - "'d lost"
+    explanation: >
+      Losing the keys occurred before checking the pocket and realizing they were gone, requiring **had lost**.
+
+  # Task 21
+  - type: transformation
+    instruction: "Complete the second sentence using the word given."
+    prompt: "I met Chloe in 2018, and we got married in 2022."
+    keyword: "KNOWN"
+    prefix: "When we got married in 2022, I"
+    suffix: "for four years."
+    answer:
+      - "had known Chloe"
+      - "'d known Chloe"
+      - "had known her"
+      - "'d known her"
+    explanation: >
+      *Know* is a stative verb; for a duration up to a past point (*in 2022*), use **Past Perfect** (**had known** + *for four years*).
+
+  # Task 22
+  - type: transformation
+    instruction: "Rewrite the sentence as a single sentence starting with 'By the time'."
+    prompt: "The thieves escaped. Five minutes later, the police arrived."
+    prefix: "By the time"
+    suffix: "."
+    answer:
+      - "the police arrived, the thieves had escaped"
+      - "the police arrived, the thieves had already escaped"
+      - "the police arrived the thieves had escaped"
+    explanation: >
+      **By the time + Past Simple** (*the police arrived*), **Past Perfect** (*the thieves had escaped*) shows the escape happened five minutes earlier.
+
+  # =========================================================================
+  # PART 3: ERROR CORRECTION (Tasks 23–32)
+  # =========================================================================
+
+  # Task 23
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "When I opened the fridge, I saw that someone ate my cake."
+    answer:
+      - "When I opened the fridge, I saw that someone had eaten my cake."
+    explanation: >
+      Eating the cake happened *before* opening the fridge and seeing it was gone, so *ate* should be **had eaten**.
+
+  # Task 24
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "She had graduated from university in 2019."
+    answer:
+      - "She graduated from university in 2019."
+    explanation: >
+      With a single finished past time (*in 2019*) and no later past reference point, use **Past Simple** (**graduated**), not Past Perfect.
+
+  # Task 25
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "By the time the firefighter arrived, the neighbours already put out the fire."
+    answer:
+      - "By the time the firefighter arrived, the neighbours had already put out the fire."
+    explanation: >
+      *By the time + Past Simple* requires **Past Perfect** (**had already put out**) for the action completed earlier.
+
+  # Task 26
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "Did you had breakfast before you left home this morning?"
+    answer:
+      - "Did you have breakfast before you left home this morning?"
+      - "Had you had breakfast before you left home this morning?"
+    explanation: >
+      After auxiliary **Did**, use the base infinitive (**have**, not *had*). Alternatively, **Had you had** is also grammatically valid Past Perfect!
+
+  # Task 27
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "Tom was exhausted because he had drove all night."
+    answer:
+      - "Tom was exhausted because he had driven all night."
+      - "Tom was exhausted because he'd driven all night."
+    explanation: >
+      Past Perfect uses **had + past participle (V3)**. The past participle of *drive* is **driven**, not *drove*.
+
+  # Task 28
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "I hadn't saw that documentary before our history teacher showed it in class."
+    answer:
+      - "I hadn't seen that documentary before our history teacher showed it in class."
+      - "I had not seen that documentary before our history teacher showed it in class."
+    explanation: >
+      After **hadn't**, use the past participle **seen** (*see – saw – seen*), not the Past Simple form *saw*.
+
+  # Task 29
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "Yesterday evening I had come home, cooked pasta, and watched a movie."
+    answer:
+      - "Yesterday evening I came home, cooked pasta, and watched a movie."
+    explanation: >
+      Three sequential actions told in chronological order use **Past Simple** throughout (**came**, *cooked*, *watched*).
+
+  # Task 30
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "After they had unpack their suitcases, they went down to the beach."
+    answer:
+      - "After they had unpacked their suitcases, they went down to the beach."
+      - "After they'd unpacked their suitcases, they went down to the beach."
+    explanation: >
+      After **had**, regular verbs need the **-ed** past participle (**unpacked**), not the base form *unpack*.
+
+  # Task 31
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "The museum was closed because someone stole a painting the night before."
+    answer:
+      - "The museum was closed because someone had stolen a painting the night before."
+    explanation: >
+      *The night before* refers to a time prior to when the museum *was closed*, so **had stolen** (Past Perfect) is required.
+
+  # Task 32
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in the sentence."
+    text: "Where did they went after the meeting had ended?"
+    answer:
+      - "Where did they go after the meeting had ended?"
+    explanation: >
+      Questions with **did** always take the base verb (**go**, not *went*).
+
+  # =========================================================================
+  # PART 4: WORD ORDER / SENTENCE SCRAMBLE (Tasks 33–42)
+  # =========================================================================
+
+  # Task 33
+  - type: word-order
+    instruction: "Arrange the words and phrases to make a grammatically correct sentence."
+    chunks: ["the concert", "had already", "started", "when", "we", "found", "our seats"]
+    punctuation: "."
+    answer:
+      - "The concert had already started when we found our seats."
+      - "When we found our seats, the concert had already started."
+    explanation: >
+      **Had already started** (Past Perfect) sits before the *when*-clause with **found** (Past Simple).
+
+  # Task 34
+  - type: word-order
+    instruction: "Arrange the tiles to form a correct question."
+    chunks: ["had", "she", "ever", "flown", "in a helicopter", "before", "last summer"]
+    distractors: ["did"]
+    punctuation: "?"
+    answer:
+      - "Had she ever flown in a helicopter before last summer?"
+    explanation: >
+      Past Perfect questions invert **Had** and the subject: **Had + she + ever + flown…?** (*did* is a distractor because *flown* is V3).
+
+  # Task 35
+  - type: word-order
+    instruction: "Put the words in the right order. Watch out for the extra decoy word!"
+    chunks: ["he", "didn't", "pass", "because", "he", "hadn't", "revised", "enough"]
+    distractors: ["passed"]
+    punctuation: "."
+    answer:
+      - "He didn't pass because he hadn't revised enough."
+    explanation: >
+      **Didn't + base verb** (*didn't pass*) gives the past result, and **because + Past Perfect** (*hadn't revised*) explains the earlier cause.
+
+  # Task 36
+  - type: word-order
+    instruction: "Arrange the phrases to build a correct sentence."
+    chunks: ["by the time", "the ambulance", "arrived,", "the cyclist", "had", "regained", "consciousness"]
+    punctuation: "."
+    answer:
+      - "By the time the ambulance arrived, the cyclist had regained consciousness."
+    explanation: >
+      **By the time + Past Simple** (*the ambulance arrived,*) is followed by **Past Perfect** (*the cyclist had regained consciousness*).
+
+  # Task 37
+  - type: word-order
+    instruction: "Arrange the tiles into a chronological Past Simple sentence."
+    chunks: ["Olivia", "unlocked", "the cabin,", "switched on", "the heater,", "and", "made", "some tea"]
+    distractors: ["had"]
+    punctuation: "."
+    answer:
+      - "Olivia unlocked the cabin, switched on the heater, and made some tea."
+    explanation: >
+      A straightforward sequence of three consecutive past actions uses **Past Simple** (*unlocked, switched on, and made*); *had* is not needed.
+
+  # Task 38
+  - type: word-order
+    instruction: "Arrange the words to make a correct negative sentence."
+    chunks: ["we", "had", "never", "seen", "such", "a", "bright", "comet", "before", "that night"]
+    punctuation: "."
+    answer:
+      - "We had never seen such a bright comet before that night."
+    explanation: >
+      **Had never + V3** + **such a + adjective + singular noun** + **before that night**.
+
+  # Task 39
+  - type: word-order
+    instruction: "Order the chunks to form a correct sentence with 'as soon as'."
+    chunks: ["as soon as", "everyone", "had boarded", "the coach,", "the driver", "closed", "the doors"]
+    punctuation: "."
+    answer:
+      - "As soon as everyone had boarded the coach, the driver closed the doors."
+    explanation: >
+      **As soon as + Past Perfect** (*everyone had boarded*) emphasizes that boarding was 100% complete before the driver **closed** the doors.
+
+  # Task 40
+  - type: word-order
+    instruction: "Arrange the words to form a correct Past Simple question."
+    chunks: ["what", "did", "you", "do", "after", "everyone", "had", "gone", "home"]
+    punctuation: "?"
+    answer:
+      - "What did you do after everyone had gone home?"
+    explanation: >
+      Main clause question in Past Simple (**What did you do…?**) + time clause in Past Perfect (**after everyone had gone home**).
+
+  # Task 41
+  - type: word-order
+    instruction: "Arrange the tiles to make a correct sentence."
+    chunks: ["the streets", "were", "flooded", "because", "heavy rain", "had fallen", "all weekend"]
+    distractors: ["was"]
+    punctuation: "."
+    answer:
+      - "The streets were flooded because heavy rain had fallen all weekend."
+    explanation: >
+      Plural subject *the streets* takes **were** (not *was*), and the earlier weekend rainfall uses **had fallen**.
+
+  # Task 42
+  - type: word-order
+    instruction: "Arrange the phrases to complete the sentence."
+    chunks: ["I", "realized", "too late", "that", "I", "had sent", "the email", "to the wrong client"]
+    punctuation: "."
+    answer:
+      - "I realized too late that I had sent the email to the wrong client."
+    explanation: >
+      **Realized** (Past Simple) introduces a *that*-clause containing the earlier mistake (**had sent** — Past Perfect).
+
+  # =========================================================================
+  # PART 5: WORD FORMATION (Tasks 43–50)
+  # =========================================================================
+
+  # Task 43
+  - type: word-formation
+    instruction: "Use the word in capitals to form a word that fits the gap."
+    text: "By the time the rescue team reached the hikers, they were suffering from severe {1} because they had walked through snow for ten hours."
+    gaps:
+      1:
+        base: "EXHAUST"
+        answer: ["exhaustion"]
+    explanation: >
+      After the adjective *severe*, a noun is needed: `EXHAUST` → **exhaustion**.
+
+  # Task 44
+  - type: word-formation
+    instruction: "Use the words in capitals to form words that fit the gaps."
+    text: "Everyone breathed a sigh of {1} when the pilot announced that we had landed {2} despite the storm."
+    gaps:
+      1:
+        base: "RELIEVE"
+        answer: ["relief"]
+      2:
+        base: "SAFE"
+        answer: ["safely"]
+    explanation: >
+      `RELIEVE` → noun **relief** (*a sigh of relief*); `SAFE` → adverb **safely** modifying *had landed*.
+
+  # Task 45
+  - type: word-formation
+    instruction: "Use the word in capitals to form a word that fits the gap."
+    text: "Marcus felt deeply {1} when he discovered he had failed the driving test for the third time."
+    gaps:
+      1:
+        base: "DISAPPOINT"
+        answer: ["disappointed"]
+    explanation: >
+      To describe how a person felt, form the **-ed** participial adjective: `DISAPPOINT` → **disappointed**.
+
+  # Task 46
+  - type: word-formation
+    instruction: "Use the words in capitals to form words that fit the gaps."
+    text: "Because the instructions had been {1} translated, we assembled the bookshelf completely {2} at first."
+    gaps:
+      1:
+        base: "POOR"
+        answer: ["poorly"]
+      2:
+        base: "CORRECT"
+        answer: ["incorrectly"]
+    explanation: >
+      `POOR` → adverb **poorly** modifying *translated*; the context (*at first*, caused by poor translation) requires the negative adverb `CORRECT` → **incorrectly**.
+
+  # Task 47
+  - type: word-formation
+    instruction: "Use the word in capitals to form a word that fits the gap."
+    text: "Until she read her grandmother's diary, Nina had been {1} of the family's history during the war."
+    gaps:
+      1:
+        base: "AWARE"
+        answer: ["unaware"]
+    explanation: >
+      *Until she read…* shows she did **not** know before then, so add the negative prefix **un-**: `AWARE` → **unaware**.
+
+  # Task 48
+  - type: word-formation
+    instruction: "Use the words in capitals to form words that fit the gaps."
+    text: "The audience applauded {1} after the young violinist had given an {2} final performance."
+    gaps:
+      1:
+        base: "ENTHUSIASM"
+        answer: ["enthusiastically"]
+      2:
+        base: "FORGET"
+        answer: ["unforgettable"]
+    explanation: >
+      `ENTHUSIASM` → adverb **enthusiastically** modifying *applauded*; `FORGET` + *an* → adjective **unforgettable**.
+
+  # Task 49
+  - type: word-formation
+    instruction: "Use the word in capitals to form a word that fits the gap."
+    text: "We had made our hotel {1} three months in advance, so checking in took less than two minutes."
+    gaps:
+      1:
+        base: "RESERVE"
+        answer: ["reservation", "reservations"]
+    explanation: >
+      After *our hotel*, form the noun from `RESERVE` → **reservation** (or plural **reservations**).
+
+  # Task 50
+  - type: word-formation
+    instruction: "Use the words in capitals to form words that fit the gaps."
+    text: "Although Sam had prepared his {1} carefully, his {2} made his voice shake during the opening slide."
+    gaps:
+      1:
+        base: "PRESENT"
+        answer: ["presentation"]
+      2:
+        base: "NERVOUS"
+        answer: ["nervousness"]
+    explanation: >
+      `PRESENT` → noun **presentation** (*prepared his presentation*); `NERVOUS` → noun **nervousness** after *his*.

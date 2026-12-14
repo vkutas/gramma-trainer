@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gramma Trainer</title>
+  <meta name="description" content="Train English grammar with interactive exercises — 100% offline.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>📝</text></svg>">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/tasks.css">
+
+  <script src="vendor/js-yaml.min.js"></script>
+
+  <script defer src="js/state.js"></script>
+  <script defer src="js/markdown.js"></script>
+  <script defer src="js/validator.js"></script>
+  <script defer src="js/loader.js"></script>
+  <script defer src="js/grader.js"></script>
+  <script defer src="js/tasks/gap-fill.js"></script>
+  <script defer src="js/tasks/word-formation.js"></script>
+  <script defer src="js/tasks/transformation.js"></script>
+  <script defer src="js/tasks/error-correction.js"></script>
+  <script defer src="js/tasks/word-order.js"></script>
+  <script defer src="js/views/dashboard.js"></script>
+  <script defer src="js/views/runner.js"></script>
+  <script defer src="js/views/results.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-header__left">
+        <h1 class="app-header__title">Gramma Trainer</h1>
+        <span class="app-header__badge hidden" id="module-badge"></span>
+      </div>
+      <div class="app-header__actions" id="header-actions">
+        <button class="btn btn--ghost btn--sm hidden" id="btn-notes" title="Grammar Notes">Notes</button>
+        <button class="btn btn--ghost btn--sm hidden" id="btn-back-dashboard" title="Back to Modules">← Modules</button>
+        <button class="btn btn--icon btn--sm" id="btn-theme" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <span id="btn-theme-icon">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="view view--active" id="view-dashboard">
+        <div class="dashboard-hero">
+          <h2 class="dashboard-hero__title">Welcome to Gramma Trainer</h2>
+          <p class="dashboard-hero__subtitle">Practice English grammar with interactive gap-fills, transformations, error corrections, word ordering, and word formation exercises — all offline.</p>
+          <div class="dashboard-hero__actions">
+            <button class="btn btn--primary btn--lg" id="btn-pick-folder">Pick Modules Folder</button>
+            <button class="btn btn--ghost btn--sm" id="btn-demo-modules" style="display:none">Load Examples</button>
+          </div>
+        </div>
+
+        <div class="drop-zone" id="drop-zone">
+          <div class="drop-zone__icon">📂</div>
+          <p class="drop-zone__text">Drag and drop a folder or <code>.yaml</code> files here</p>
+          <p class="drop-zone__hint">You can also click "Pick Modules Folder" to browse</p>
+        </div>
+
+        <div class="banner banner--warning hidden" id="banner-validation">
+          <div class="banner__body">
+            <div class="banner__title">Validation Issues</div>
+            <ul class="banner__list" id="banner-validation-list"></ul>
+          </div>
+        </div>
+
+        <div class="dashboard-grid" id="module-list">
+          <div class="empty-state">
+            <div class="empty-state__icon">📚</div>
+            <h3 class="empty-state__title">No modules loaded</h3>
+            <p class="empty-state__text">Choose a folder with <code>.yaml</code> or <code>.yml</code> grammar module files to get started.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-runner">
+        <div class="toolbar">
+          <div class="toolbar__left">
+            <span class="timer" id="timer">00:00</span>
+          </div>
+          <div class="toolbar__right">
+            <label class="toggle" id="toggle-instant-check">
+              <input type="checkbox" class="toggle__input" id="toggle-instant-check-input">
+              <span class="toggle__track"></span>
+              Instant Check
+            </label>
+          </div>
+        </div>
+
+        <div class="progress-strip" id="progress-strip"></div>
+
+        <div class="task-container" id="task-container"></div>
+
+        <div class="toolbar" style="border-top: 1px solid var(--color-border-light); margin-top: var(--space-6); padding-top: var(--space-6);">
+          <div class="toolbar__left">
+            <button class="btn btn--ghost btn--sm" id="btn-prev" disabled>← Previous</button>
+          </div>
+          <div class="toolbar__right">
+            <button class="btn btn--sm" id="btn-next">Next →</button>
+            <button class="btn btn--primary btn--sm" id="btn-finish">Finish Module</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="view-results">
+        <div class="results-summary" id="results-summary"></div>
+
+        <div class="toolbar">
+          <div class="toolbar__left">
+            <h3 style="font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold);">Review</h3>
+          </div>
+          <div class="toolbar__right">
+            <div class="filter-bar" id="review-filters">
+              <button class="filter-bar__btn filter-bar__btn--active" data-filter="all">All</button>
+              <button class="filter-bar__btn" data-filter="mistakes">Mistakes Only</button>
+              <button class="filter-bar__btn" data-filter="correct">Correct Only</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-list" id="review-list"></div>
+
+        <div class="toolbar" style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border-light);">
+          <div class="toolbar__left">
+            <button class="btn btn--sm" id="btn-retry-mistakes">Retry Mistakes Only</button>
+            <button class="btn btn--ghost btn--sm" id="btn-restart-module">Restart Module</button>
+          </div>
+          <div class="toolbar__right">
+            <button class="btn btn--primary btn--sm" id="btn-next-module">Next Module →</button>
+            <button class="btn btn--ghost btn--sm" id="btn-back-modules">Back to Modules</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="drawer" id="drawer-notes">
+      <div class="drawer__backdrop" id="drawer-notes-backdrop"></div>
+      <div class="drawer__panel">
+        <div class="drawer__header">
+          <h3 class="drawer__title">Grammar Notes</h3>
+          <button class="btn btn--icon btn--sm" id="btn-close-notes" aria-label="Close notes">✕</button>
+        </div>
+        <div class="drawer__body" id="drawer-notes-body"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-confirm">
+      <div class="modal__backdrop"></div>
+      <div class="modal__box">
+        <div class="modal__header">
+          <h3 class="modal__title" id="modal-confirm-title">Confirm</h3>
+          <button class="btn btn--icon btn--sm" id="btn-close-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal__body" id="modal-confirm-body"></div>
+        <div class="modal__footer" id="modal-confirm-footer"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal-resume">
+      <div class="modal__backdrop"></div>
+      <div class="modal__box">
+        <div class="modal__header">
+          <h3 class="modal__title">Resume Previous Session</h3>
+          <button class="btn btn--icon btn--sm" id="btn-close-resume" aria-label="Close">✕</button>
+        </div>
+        <div class="modal__body">
+          <p>You have an in-progress session for <strong id="resume-module-name"></strong>. Would you like to resume?</p>
+        </div>
+        <div class="modal__footer">
+          <button class="btn btn--ghost btn--sm" id="btn-resume-no">Start Fresh</button>
+          <button class="btn btn--primary btn--sm" id="btn-resume-yes">Resume</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      Gramma Trainer — 100% offline English grammar practice
+    </footer>
+  </div>
+</body>
+</html>

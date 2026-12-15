@@ -40,8 +40,8 @@
     if (!task) return;
     var renderer = getRenderer(task.type);
     var container = document.getElementById("task-container");
-    if (renderer && container) {
-      userAnswers[getAnswerKey(taskIdx)] = renderer.getAnswer(container);
+    if (renderer && container && container._bodyEl) {
+      userAnswers[getAnswerKey(taskIdx)] = renderer.getAnswer(container._bodyEl);
     }
   }
 
@@ -52,8 +52,8 @@
     if (!task || !saved) return;
     var renderer = getRenderer(task.type);
     var container = document.getElementById("task-container");
-    if (renderer && container) {
-      renderer.setAnswer(container, saved);
+    if (renderer && container && container._bodyEl) {
+      renderer.setAnswer(container._bodyEl, saved);
     }
   }
 

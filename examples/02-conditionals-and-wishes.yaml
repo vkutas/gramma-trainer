@@ -1,0 +1,173 @@
+id: conditionals-and-wishes
+title: Conditionals and Wishes
+description: Practice the three main conditional structures and wish/if-only constructions.
+level: B1-B2
+order: 3
+notes: |
+  ## Conditionals & Wishes
+
+  ### Zero Conditional
+  *If + Present Simple, Present Simple* — for facts and general truths.
+  > *If you heat water, it boils.*
+
+  ### First Conditional
+  *If + Present Simple, will + base verb* — for real future possibilities.
+  > *If it rains, I'll take an umbrella.*
+
+  ### Second Conditional
+  *If + Past Simple, would + base verb* — for unreal present/future situations.
+  > *If I had more money, I would travel the world.*
+
+  ### Third Conditional
+  *If + Past Perfect, would have + V3* — for unreal past situations.
+  > *If I had studied, I would have passed the exam.*
+
+  ### Wishes & If Only
+  - *wish + Past Simple* — for present wishes
+  - *wish + Past Perfect* — for past regrets
+  - *wish + would* — for complaints about someone's behaviour
+
+tasks:
+  - type: gap-fill
+    instruction: Complete with the correct verb form.
+    text: "If you {1} water to 100°C, it {2}."
+    gaps:
+      1:
+        answer: [heat]
+      2:
+        answer: [boils]
+    explanation: |
+      **Zero Conditional**: both clauses use Present Simple for scientific facts.
+
+  - type: gap-fill
+    text: "If it {1} tomorrow, we {2} the picnic."
+    gaps:
+      1:
+        answer: [rains]
+        hint: rain
+      2:
+        answer: ["will cancel", "'ll cancel"]
+        hint: cancel
+    explanation: |
+      **First Conditional**: *If + Present Simple* in the condition, **will + base verb** in the result.
+
+  - type: gap-fill
+    text: "If I {1} a million dollars, I {2} a house by the sea."
+    gaps:
+      1:
+        answer: [had, won]
+        hint: have
+      2:
+        answer: ["would buy", "'d buy"]
+        hint: buy
+    explanation: |
+      **Second Conditional**: *If + Past Simple* + **would + base verb** for an unreal present situation (*I don't have a million dollars now*).
+
+  - type: gap-fill
+    text: "If you {1} me about the party, I {2} come."
+    gaps:
+      1:
+        answer: ["had told", "'d told"]
+        hint: tell
+      2:
+        answer: ["would have come", "would've come"]
+        hint: come
+    explanation: |
+      **Third Conditional**: *If + Past Perfect* + **would have + V3** for an unreal past situation (*you didn't tell me, so I didn't come*).
+
+  - type: gap-fill
+    text: "I wish I {1} taller. Then I could play basketball better."
+    gaps:
+      1:
+        answer: [were, was]
+        hint: be
+    explanation: |
+      **Wish + Past Simple** expresses a desire about the present. *I wish I were/was* is the standard form.
+
+  - type: gap-fill
+    text: "I wish I {1} harder for the exam. I failed it."
+    gaps:
+      1:
+        answer: ["had studied", "'d studied"]
+        hint: study
+    explanation: |
+      **Wish + Past Perfect** expresses regret about the past.
+
+  - type: gap-fill
+    instruction: Choose the correct option.
+    text: "If she {1} the train, she'll be here by noon."
+    gaps:
+      1:
+        answer: [catches]
+        choices: [catches, caught, had caught, would catch]
+
+  - type: gap-fill
+    text: "I wish it {1} raining. I want to go for a walk."
+    gaps:
+      1:
+        answer: ["would stop", "would stop raining"]
+        choices: ["would stop", "stopped", "stops", "had stopped"]
+    explanation: |
+      **Wish + would** for complaints about situations we want to change.
+
+  - type: transformation
+    prompt: "I don't have enough time, so I can't help you."
+    keyword: WOULD
+    prefix: "If I had enough time, I"
+    suffix: "you."
+    answer:
+      - "would help"
+      - "'d help"
+    explanation: |
+      **Second Conditional** transformation: present fact (*I don't have time*) → unreal present (*If I had time, I would help*).
+
+  - type: transformation
+    prompt: "He didn't wear a helmet, so he got injured."
+    keyword: WORN
+    prefix: "If he"
+    suffix: "a helmet, he wouldn't have got injured."
+    answer:
+      - "had worn"
+      - "'d worn"
+    explanation: |
+      **Third Conditional**: *didn't wear* → **had worn** in the if-clause.
+
+  - type: error-correction
+    text: "If I will see her, I will tell her the news."
+    answer:
+      - "If I see her, I will tell her the news."
+    explanation: |
+      In First Conditional, the *if*-clause uses **Present Simple** (*see*), not *will*.
+
+  - type: error-correction
+    text: "If he would have told me earlier, I could help him."
+    answer:
+      - "If he had told me earlier, I could have helped him."
+    explanation: |
+      Third Conditional: **had + V3** in the if-clause, **could have + V3** in the result.
+
+  - type: word-order
+    chunks: ["if", "I", "spoke", "French,", "I", "would", "move", "to", "Paris"]
+    punctuation: "."
+    answer:
+      - "If I spoke French, I would move to Paris."
+    explanation: |
+      Second Conditional: comma after the *if*-clause when it comes first.
+
+  - type: word-order
+    chunks: ["I", "wish", "I", "had", "listened", "to", "my", "parents'", "advice"]
+    punctuation: "."
+    distractors: ["would"]
+    answer:
+      - "I wish I had listened to my parents' advice."
+    explanation: |
+      **Wish + Past Perfect** for past regret. *Would* is wrong here because *wish + would* is about behaviour, not personal past actions.
+
+  - type: word-formation
+    text: "If you make a {1}, you should stick to it."
+    gaps:
+      1:
+        base: DECIDE
+        answer: [decision]
+    explanation: |
+      After the article *a*, a noun is needed: `DECIDE` → **decision**.

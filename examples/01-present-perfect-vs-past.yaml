@@ -1,0 +1,143 @@
+id: present-perfect-vs-past
+title: Present Perfect vs. Past Simple
+description: Practice choosing between completed past events and present-connected experiences.
+level: B1
+order: 2
+notes: |
+  ## Present Perfect vs. Past Simple
+
+  Use **Past Simple** for finished time periods (*yesterday, in 2020*).
+  Use **Present Perfect** for unfinished time or life experience (*ever, never, since, yet*).
+
+tasks:
+  - type: gap-fill
+    instruction: Complete the sentences with the Present Perfect or Past Simple form of the verbs in brackets.
+    text: "I {1} never {2} to Japan, but I'd love to go one day."
+    gaps:
+      1:
+        answer: ["have", "'ve"]
+        hint: auxiliary
+      2:
+        answer: ["been", "gone"]
+        hint: be
+    explanation: |
+      **Have never been** uses Present Perfect for life experience (*ever, never*) with no specific past time mentioned.
+
+  - type: gap-fill
+    text: "She {1} to Paris three times last year."
+    answer: [went]
+    hint: go
+    explanation: |
+      *Last year* is a finished time period, so use **Past Simple** (*went*).
+
+  - type: gap-fill
+    text: "We {1} each other since we were children."
+    answer: ["have known", "'ve known"]
+    hint: know
+    explanation: |
+      **Have known** (Present Perfect) is used with *since + point in time* for a state that continues to the present.
+
+  - type: gap-fill
+    text: "I {1} my homework yet."
+    answer: ["haven't done", "have not done"]
+    hint: not / do
+    explanation: |
+      **Haven't done** uses Present Perfect with *yet* for an action not completed up to now.
+
+  - type: gap-fill
+    text: "Shakespeare {1} many plays during his lifetime."
+    answer: [wrote]
+    hint: write
+    explanation: |
+      *During his lifetime* refers to a completed, finished period — use **Past Simple** (*wrote*).
+
+  - type: gap-fill
+    text: "{1} you ever {2} sushi?"
+    gaps:
+      1:
+        answer: ["Have"]
+      2:
+        answer: ["tried", "eaten", "had"]
+    explanation: |
+      Present Perfect questions about life experience: **Have + subject + ever + past participle**.
+
+  - type: gap-fill
+    instruction: Choose the correct word.
+    text: "I haven't seen Tom {1} Monday."
+    gaps:
+      1:
+        answer: ["since"]
+        choices: ["since", "for", "from", "ago"]
+
+  - type: gap-fill
+    text: "They {1} in this house for ten years now."
+    gaps:
+      1:
+        answer: ["have lived", "'ve lived"]
+        choices: ["have lived", "lived", "are living", "were living"]
+    explanation: |
+      **Have lived** (Present Perfect) with *for + duration* shows the action started in the past and continues now.
+
+  - type: transformation
+    prompt: "I last saw Tom in May."
+    keyword: SINCE
+    prefix: "I"
+    suffix: "May."
+    answer:
+      - "haven't seen Tom since"
+      - "have not seen Tom since"
+    explanation: |
+      With **since + point in time**, use the negative **Present Perfect** (*haven't seen*).
+
+  - type: transformation
+    prompt: "This is my first time visiting London."
+    keyword: NEVER
+    prefix: "I"
+    suffix: "London before."
+    answer:
+      - "have never visited"
+      - "'ve never visited"
+      - "have never been to"
+      - "'ve never been to"
+    explanation: |
+      **Have never + V3 … before** transforms *It's my first time* into a Present Perfect negative.
+
+  - type: error-correction
+    text: "I have seen that film yesterday."
+    answer:
+      - "I saw that film yesterday."
+    explanation: |
+      Remove **have** when a specific past time (*yesterday*) is mentioned — use Past Simple (*saw*).
+
+  - type: error-correction
+    text: "She has lived in London since five years."
+    answer:
+      - "She has lived in London for five years."
+    explanation: |
+      Use **for** with a duration (*five years*) and **since** with a specific point in time (*2019, Monday, she was born*).
+
+  - type: word-order
+    chunks: ["have", "you", "ever", "been", "to", "New York"]
+    punctuation: "?"
+    answer:
+      - "Have you ever been to New York?"
+    explanation: |
+      Present Perfect questions: **Have/Has + subject + ever + past participle + …?**
+
+  - type: word-order
+    chunks: ["she", "has", "never", "tried", "Indian", "food"]
+    punctuation: "."
+    distractors: ["tries"]
+    answer:
+      - "She has never tried Indian food."
+    explanation: |
+      **Has never + V3** places *never* between the auxiliary and the past participle.
+
+  - type: word-formation
+    text: "He gave an {1} presentation that everyone enjoyed."
+    gaps:
+      1:
+        base: IMPRESS
+        answer: [impressive]
+    explanation: |
+      Before the noun *presentation*, use the adjective: `IMPRESS` → **impressive** (adjective, not *impression* noun).

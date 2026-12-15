@@ -4,6 +4,9 @@
   window.GrammaTrainer = window.GrammaTrainer || {};
 
   var Results = {};
+
+  window.GrammaTrainer.Results = Results;
+
   var currentModule = null;
   var gradingResult = null;
   var currentFilter = "all";

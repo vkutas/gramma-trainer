@@ -41,8 +41,12 @@
     if (!task) return;
     var renderer = getRenderer(task.type);
     var container = document.getElementById("task-container");
-    if (renderer && container && container._bodyEl) {
-      userAnswers[getAnswerKey(taskIdx)] = renderer.getAnswer(container._bodyEl);
+    var body = container && container._bodyEl;
+    if (!body) {
+      body = container && container.querySelector(".task-body");
+    }
+    if (renderer && body) {
+      userAnswers[getAnswerKey(taskIdx)] = renderer.getAnswer(body);
     }
   }
 
@@ -53,8 +57,12 @@
     if (!task || !saved) return;
     var renderer = getRenderer(task.type);
     var container = document.getElementById("task-container");
-    if (renderer && container && container._bodyEl) {
-      renderer.setAnswer(container._bodyEl, saved);
+    var body = container && container._bodyEl;
+    if (!body) {
+      body = container && container.querySelector(".task-body");
+    }
+    if (renderer && body) {
+      renderer.setAnswer(body, saved);
     }
   }
 
@@ -180,7 +188,9 @@
     if (!task) return;
 
     var renderer = getRenderer(task.type);
-    var body = document.getElementById("task-container")._bodyEl;
+    var container = document.getElementById("task-container");
+    var body = container && container._bodyEl;
+    if (!body) body = container && container.querySelector(".task-body");
     if (!renderer || !body) return;
 
     saveAnswer(taskIndex);

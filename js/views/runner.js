@@ -129,6 +129,9 @@
         }
       });
       restoreAnswer(taskIndex);
+      if (renderer.focus) {
+        renderer.focus(body);
+      }
     } else {
       body.textContent = "Unsupported task type: " + task.type;
     }

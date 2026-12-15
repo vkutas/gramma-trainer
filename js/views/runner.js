@@ -25,6 +25,7 @@
   var userAnswers = {};
   var taskResults = {};
   var instantCheck = false;
+  var instantCheckLocked = false;
   var locked = false;
   var timerInterval = null;
   var startTime = 0;
@@ -63,6 +64,7 @@
     userAnswers = {};
     taskResults = {};
     locked = false;
+    instantCheck = false;
     elapsedSeconds = 0;
     startTime = Date.now();
 
@@ -70,7 +72,12 @@
     if (draft && draft.answers) {
       userAnswers = draft.answers;
       taskIndex = draft.taskIndex || 0;
+      if (draft.instantCheck) {
+        instantCheck = true;
+      }
     }
+
+    instantCheckLocked = taskIndex > 0;
 
     drawProgressStrip();
     renderTask();
@@ -78,9 +85,31 @@
     updateNavButtons();
 
     var instCheckEl = document.getElementById("toggle-instant-check-input");
-    if (instCheckEl) instCheckEl.checked = false;
-    instantCheck = false;
+    if (instCheckEl) instCheckEl.checked = instantCheck;
+    updateInstantCheckLock();
   };
+
+  function updateInstantCheckLock() {
+    var input = document.getElementById("toggle-instant-check-input");
+    var label = document.getElementById("toggle-instant-check");
+    if (input) input.disabled = instantCheckLocked;
+    if (label) {
+      label.style.opacity = instantCheckLocked ? "0.5" : "";
+      label.style.cursor = instantCheckLocked ? "not-allowed" : "pointer";
+      label.title = instantCheckLocked ? "Instant Check can only be changed when starting a module" : "";
+    }
+  }
+
+  function navigateTo(idx) {
+    if (!currentModule || idx < 0 || idx >= currentModule.tasks.length) return;
+    saveAnswer(taskIndex);
+    taskIndex = idx;
+    instantCheckLocked = true;
+    updateInstantCheckLock();
+    persistDraft();
+    renderTask();
+    updateNavButtons();
+  }
 
   function renderTask() {
     if (!currentModule) return;
@@ -89,8 +118,6 @@
 
     var container = document.getElementById("task-container");
     if (!container) return;
-
-    saveDraft();
 
     var renderer = getRenderer(task.type);
     if (renderer) renderer.destroy(container);
@@ -233,10 +260,16 @@
   function saveDraft() {
     if (!currentModule) return;
     saveAnswer(taskIndex);
+    persistDraft();
+  }
+
+  function persistDraft() {
+    if (!currentModule) return;
     window.GrammaTrainer.State.saveDraft(currentModule.id, {
       answers: userAnswers,
       taskIndex: taskIndex,
-      elapsedSeconds: elapsedSeconds
+      elapsedSeconds: elapsedSeconds,
+      instantCheck: instantCheck
     });
   }
 
@@ -272,10 +305,7 @@
 
       pill.addEventListener("click", (function (targetIdx) {
         return function () {
-          saveAnswer(taskIndex);
-          taskIndex = targetIdx;
-          renderTask();
-          updateNavButtons();
+          navigateTo(targetIdx);
         };
       })(idx));
 
@@ -307,10 +337,7 @@
     if (!currentModule) return;
 
     if (taskIndex < currentModule.tasks.length - 1) {
-      saveAnswer(taskIndex);
-      taskIndex++;
-      renderTask();
-      updateNavButtons();
+      navigateTo(taskIndex + 1);
       return;
     }
 
@@ -385,25 +412,15 @@
 
   Runner.previous = function () {
     if (!currentModule || taskIndex === 0) return;
-    saveAnswer(taskIndex);
-    taskIndex--;
-    renderTask();
-    updateNavButtons();
+    navigateTo(taskIndex - 1);
   };
 
   Runner.goToTask = function (idx) {
-    if (!currentModule || idx < 0 || idx >= currentModule.tasks.length) return;
-    saveAnswer(taskIndex);
-    taskIndex = idx;
-    renderTask();
-    updateNavButtons();
+    navigateTo(idx);
   };
 
-  Runner.toggleInstantCheck = function () {
-    instantCheck = !instantCheck;
-    if (instantCheck && currentModule) {
-      doInstantCheck();
-    }
+  Runner.setInstantCheck = function (value) {
+    instantCheck = !!value;
   };
 
   Runner.showNotes = function () {
@@ -447,6 +464,9 @@
     taskResults = {};
     elapsedSeconds = 0;
     locked = false;
+    instantCheck = false;
+    instantCheckLocked = false;
+    updateInstantCheckLock();
     drawProgressStrip();
   };
 

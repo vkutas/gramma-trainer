@@ -59,7 +59,7 @@
     var instCheckInput = document.getElementById("toggle-instant-check-input");
     if (instCheckInput) {
       instCheckInput.addEventListener("change", function () {
-        window.GrammaTrainer.Runner.toggleInstantCheck();
+        window.GrammaTrainer.Runner.setInstantCheck(instCheckInput.checked);
       });
     }
 

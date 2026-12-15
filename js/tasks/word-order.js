@@ -205,6 +205,7 @@
       area.classList.add("word-order-tiles--correct");
     } else {
       area.classList.add("word-order-tiles--incorrect");
+      WordOrder.setAnswer(container, r.acceptedAnswers[0] || "");
     }
 
     bank.querySelectorAll(".tile:not(.tile--fixed)").forEach(function (t) {

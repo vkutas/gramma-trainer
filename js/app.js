@@ -83,6 +83,15 @@
 
   function setupKeyboardShortcuts() {
     document.addEventListener("keydown", function (e) {
+      var runnerView = document.getElementById("view-runner");
+      var runnerActive = runnerView && runnerView.classList.contains("view--active");
+
+      if (e.key === "Enter" && runnerActive) {
+        e.preventDefault();
+        window.GrammaTrainer.Runner.handleEnter();
+        return;
+      }
+
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") {
         return;
       }
@@ -96,8 +105,7 @@
         return;
       }
 
-      var runnerView = document.getElementById("view-runner");
-      if (!runnerView || !runnerView.classList.contains("view--active")) return;
+      if (!runnerActive) return;
 
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         window.GrammaTrainer.Runner.next();

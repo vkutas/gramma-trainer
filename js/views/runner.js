@@ -125,9 +125,6 @@
         readOnly: false,
         instantCheck: false,
         onChange: function () {
-          if (instantCheck) {
-            doInstantCheck();
-          }
           saveDraft();
         }
       });
@@ -171,9 +168,39 @@
       renderer.showResult(body, result);
     }
 
+    showExplanation(task, body);
+
     if (result) {
       drawProgressStrip();
     }
+  }
+
+  function showExplanation(task, body) {
+    if (!body) return;
+
+    var existing = body.querySelector(".task-explanation");
+    if (existing) existing.remove();
+
+    var parts = [];
+    if (task.explanation) {
+      parts.push(task.explanation);
+    }
+    if ((task.type === "gap-fill" || task.type === "word-formation") && task.gaps) {
+      (task.gapOrder || Object.keys(task.gaps)).forEach(function (id) {
+        var gap = task.gaps[id];
+        if (gap && gap.explanation) {
+          parts.push("**Gap {" + id + "}**: " + gap.explanation);
+        }
+      });
+    }
+
+    if (parts.length === 0) return;
+
+    var div = document.createElement("div");
+    div.className = "task-explanation review-item__explanation";
+    div.style.marginTop = "var(--space-4)";
+    div.innerHTML = window.GrammaTrainer.Markdown.render(parts.join("\n\n"));
+    body.appendChild(div);
   }
 
   function startTimer() {
@@ -337,6 +364,21 @@
     window.GrammaTrainer.State.clearDraft(currentModule.id);
     window.GrammaTrainer.App.showResults(currentModule, userAnswers, taskResults, elapsedSeconds);
   }
+
+  Runner.handleEnter = function () {
+    if (!currentModule) return;
+
+    if (instantCheck) {
+      var key = getAnswerKey(taskIndex);
+      if (!taskResults[key]) {
+        doInstantCheck();
+      } else {
+        Runner.next();
+      }
+    } else {
+      Runner.next();
+    }
+  };
 
   Runner.previous = function () {
     if (!currentModule || taskIndex === 0) return;

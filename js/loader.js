@@ -111,6 +111,8 @@
       loadedModules = sorted;
       validationErrors = errors;
 
+      window.GrammaTrainer.State.setModules(sorted);
+
       if (onModulesLoaded) {
         onModulesLoaded(sorted, errors);
       }
@@ -241,6 +243,20 @@
     onErrorsUpdated = cb;
   };
 
+  FileLoader.restore = function () {
+    var stored = window.GrammaTrainer.State.getModules();
+    if (stored && stored.length > 0) {
+      loadedModules = stored;
+      validationErrors = [];
+      if (onModulesLoaded) {
+        onModulesLoaded(loadedModules, validationErrors);
+      }
+      if (onErrorsUpdated) {
+        onErrorsUpdated(validationErrors);
+      }
+    }
+  };
+
   FileLoader.hasModules = function () {
     return loadedModules.length > 0;
   };
@@ -248,6 +264,7 @@
   FileLoader.clear = function () {
     loadedModules = [];
     validationErrors = [];
+    window.GrammaTrainer.State.setModules([]);
     if (onModulesLoaded) {
       onModulesLoaded([], []);
     }

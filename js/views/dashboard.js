@@ -33,10 +33,7 @@
       Dashboard.renderErrors(errors);
     });
 
-    if (window.GrammaTrainer.Loader.hasModules()) {
-      Dashboard.renderModules(window.GrammaTrainer.Loader.getModules());
-      Dashboard.renderErrors(window.GrammaTrainer.Loader.getErrors());
-    }
+    window.GrammaTrainer.Loader.restore();
   };
 
   Dashboard.renderModules = function (modules) {

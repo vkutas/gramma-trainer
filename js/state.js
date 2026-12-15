@@ -32,6 +32,9 @@
     if (!data.drafts) {
       data.drafts = {};
     }
+    if (!data.modules) {
+      data.modules = [];
+    }
     return data;
   }
 
@@ -119,6 +122,15 @@
 
     hasDraft: function (moduleId) {
       return moduleId in store.drafts;
+    },
+
+    getModules: function () {
+      return Array.isArray(store.modules) ? store.modules.slice() : [];
+    },
+
+    setModules: function (modules) {
+      store.modules = Array.isArray(modules) ? modules : [];
+      persist();
     },
 
     clearAllDrafts: function () {

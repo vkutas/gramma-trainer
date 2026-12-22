@@ -268,6 +268,7 @@
   Grader.normalize = normalizeText;
   Grader.checkGap = checkGap;
   Grader.wordDiff = wordDiff;
+  Grader.gradeGapFill = gradeGapFill;
   Grader.gradeTask = gradeTask;
   Grader.gradeModule = gradeModule;
 

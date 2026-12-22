@@ -27,10 +27,10 @@
     wrapper.innerHTML = html;
     container.appendChild(wrapper);
 
-    if (options.instantCheck && !options.readOnly) {
+    if (options.onChange && !options.readOnly) {
       wrapper.querySelectorAll(".gap-fill-input").forEach(function (input) {
         input.addEventListener("input", function () {
-          if (options.onChange) options.onChange();
+          options.onChange();
         });
       });
     }

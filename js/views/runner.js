@@ -131,6 +131,7 @@
     if (renderer) renderer.destroy(container);
 
     container.innerHTML = "";
+    container._bodyEl = null;
 
     var header = document.createElement("div");
     header.className = "task-header";
@@ -460,7 +461,7 @@
       saveDraft();
     }
     var taskContainer = document.getElementById("task-container");
-    if (taskContainer) {
+    if (taskContainer && currentModule) {
       currentModule.tasks.forEach(function (task) {
         var renderer = getRenderer(task.type);
         if (renderer) renderer.destroy(taskContainer);

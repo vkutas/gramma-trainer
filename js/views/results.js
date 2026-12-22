@@ -48,7 +48,10 @@
           gaps.push({ id: id, answer: task.gaps[id].answer });
         });
         var ga = answer || {};
-        return window.GrammaTrainer.Grader.gradeGapFill(gaps, ga, options);
+        var gr = window.GrammaTrainer.Grader.gradeGapFill(gaps, ga, options);
+        gr._taskIdx = idx;
+        gr.taskType = task.type;
+        return gr;
       }
 
       var result = window.GrammaTrainer.Grader.gradeTask(task, answer, options);
@@ -137,7 +140,7 @@
         var card = document.createElement("div");
         card.className = "results-card";
         var typeName = type.replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-        card.innerHTML = '<div class="results-card__value" style="font-size: var(--font-size-2xl);">' + pct + "%</div><div class="results-card__label">' + typeName + "</div>";
+        card.innerHTML = '<div class="results-card__value" style="font-size: var(--font-size-2xl);">' + pct + '%</div><div class="results-card__label">' + typeName + '</div>';
         el.appendChild(card);
       });
     }
@@ -211,6 +214,43 @@
 
       var body = document.createElement("div");
       body.className = "review-item__body";
+
+      if (task) {
+        var questionEl = document.createElement("div");
+        questionEl.className = "review-item__question";
+
+        if (task.type === "transformation") {
+          var promptText = task.prompt || "";
+          if (task.prefix) promptText += " [" + task.prefix + "...";
+          if (task.suffix) promptText += " ..." + task.suffix;
+          if (task.prefix || task.suffix) promptText += "]";
+          questionEl.textContent = promptText;
+          if (task.keyword) {
+            var kw = document.createElement("span");
+            kw.className = "review-item__keyword";
+            kw.textContent = task.keyword;
+            questionEl.appendChild(document.createTextNode(" ("));
+            questionEl.appendChild(kw);
+            questionEl.appendChild(document.createTextNode(")"));
+          }
+        } else if (task.type === "gap-fill" || task.type === "word-formation") {
+          var displayText = (task.text || "").replace(/\{(\d+)\}/g, function (_, id) {
+            if (task.type === "word-formation" && task.gaps && task.gaps[id] && task.gaps[id].base) {
+              return "___ (" + task.gaps[id].base + ")";
+            }
+            return "___";
+          });
+          questionEl.textContent = displayText;
+        } else if (task.type === "error-correction") {
+          questionEl.textContent = task.text || "";
+        } else if (task.type === "word-order") {
+          questionEl.textContent = task.answer && task.answer.length > 0 ? task.answer[0] : "";
+        } else {
+          questionEl.textContent = task.text || task.prompt || "";
+        }
+
+        body.appendChild(questionEl);
+      }
 
       if (t.results && t.results.length > 0) {
         t.results.forEach(function (r) {

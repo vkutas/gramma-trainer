@@ -1,0 +1,461 @@
+id: tech-interview-passive-and-pipelines
+title: "Passive Voice & Causatives: Pipelines, Networking & Architecture"
+description: "Explain CI/CD stages, MLOps model promotion, Linux security controls, and packet routing clearly by keeping focus on artifacts and data flows."
+level: B1-B2
+order: 4
+notes: |
+  ## Passive Voice & Causatives in Architecture Walkthroughs
+
+  When an interviewer asks *"Walk me through what happens when a developer pushes code"* or *"How does a packet reach a Kubernetes pod?"*, strong candidates keep the grammatical subject on **the artifact, request, packet, or model** using the **Passive Voice**.
+
+  ---
+
+  ### 1. Core Passive Formula Across Tenses
+  Every passive verb combines **`be` (in the target tense) + `past participle (V3)`**:
+  - **Present Simple Passive** (`is / are + V3`) — standard pipeline & architecture behavior:
+    - *Incoming TLS traffic **is terminated** at the Envoy ingress gateway.*
+  - **Present Continuous Passive** (`is / are + being + V3`) — actions in progress right now or during a stage:
+    - *While the new container image **is being scanned** by Trivy, deployment stays paused.*
+  - **Past Simple Passive** (`was / were + V3`) — completed incident or release events:
+    - *Two tainted GPU nodes **were cordoned** during yesterday's maintenance window.*
+  - **Present Perfect Passive** (`has / have + been + V3`) — prerequisite completed before the next stage:
+    - *Once the model **has been validated** against shadow traffic, it **is promoted** to production.*
+  - **Past Perfect Passive** (`had + been + V3`) — earlier state before a past event:
+    - *The secret **had been rotated** automatically an hour before the pod restarted.*
+
+  ---
+
+  ### 2. Modal & Infinitive Passives — Security, Compliance & Design Constraints
+  - **Modal Passive**: `must / should / can / may / cannot + be + V3`
+    - *Database credentials **must never be hardcoded** in Dockerfiles.*
+    - *Stateful pods **cannot be rescheduled** until the persistent volume **is detached**.*
+  - **Past Modal Passive**: `should / could / might + have been + V3`
+    - *That outage **could have been prevented** by a stricter admission webhook.*
+
+  ---
+
+  ### 3. `by` vs. `with` in Technical Passives
+  - **`by` + agent** (the controller, service, or person performing the action):
+    - *Certificates **are renewed by** `cert-manager`.*
+  - **`with` + tool, algorithm, or protocol**:
+    - *Backups **are encrypted with** AWS KMS keys.*
+
+  ---
+
+  ### 4. Causative `have / get + object + past participle (V3)`
+  - Use **causatives** when you arrange for an external team, tool, or managed service to perform work, or when describing automated tasks:
+    - *We **had** our Kubernetes cluster **audited** by an external penetration-testing firm.*
+    - *Before go-live, make sure you **get** the firewall rules **approved** by NetSec.*
+
+  ---
+
+  ### 5. Watch Out: Intransitive Verbs Cannot Be Passive!
+  - Verbs that take no direct object — **`happen`, `occur`, `fail` (intransitive), `crash` (intransitive), `disappear`, `arrive`, `expire`** — are **active only**:
+    - Correct: *A kernel panic **occurred** on node 4.* (NEVER *was occurred*)
+    - Correct: *The TLS certificate **expired**.* (NEVER *was expired* as an event)
+
+tasks:
+  # =========================================================================
+  # PART 1: GAP-FILL (Tasks 1–10)
+  # =========================================================================
+
+  - type: gap-fill
+    instruction: "Complete the CI/CD pipeline walkthrough using Present Simple Passive."
+    text: "Whenever a pull request {1} into `main`, a multi-stage container image {2} and pushed to our private Harbor registry."
+    gaps:
+      1:
+        answer: ["is merged"]
+        hint: "merge"
+      2:
+        answer: ["is built"]
+        hint: "build"
+    explanation: >
+      Routine automated pipeline behavior uses **Present Simple Passive**: `is/are + V3` (**is merged**, **is built**).
+
+  - type: gap-fill
+    instruction: "Complete the graceful-shutdown explanation with Present Continuous Passive and Present Simple Passive."
+    text: "While a pod {1} terminated, a `SIGTERM` signal {2} to PID 1 inside each container."
+    gaps:
+      1:
+        answer: ["is being"]
+        hint: "be (in progress)"
+      2:
+        answer: ["is sent", "is delivered"]
+        hint: "send"
+    explanation: >
+      *While* signals an ongoing passive process (**is being** *terminated* — Present Continuous Passive), during which `SIGTERM` **is sent** (Present Simple Passive).
+
+  - type: gap-fill
+    instruction: "Complete the MLOps promotion rule using Present Perfect Passive."
+    text: "In our MLflow workflow, a candidate model cannot serve live traffic until its bias and latency metrics {1} verified."
+    gaps:
+      1:
+        answer: ["have been", "'ve been"]
+        hint: "be (completed prerequisite)"
+    explanation: >
+      After *until*, **Present Perfect Passive** (**have been** *verified*) emphasizes that verification must be fully completed before live serving begins.
+
+  - type: gap-fill
+    instruction: "Choose the correct modal passive form for security compliance."
+    text: "Under our zero-trust policy, all service-to-service gRPC payloads {1} with mutual TLS in transit."
+    gaps:
+      1:
+        answer: ["must be encrypted"]
+        choices: ["must be encrypted", "must encrypt", "must been encrypted", "must be encrypt"]
+    explanation: >
+      Modal passive structure is **`modal + be + V3`** (**must be encrypted**).
+
+  - type: gap-fill
+    instruction: "Choose the correct prepositions ('by' vs. 'with')."
+    text: "In Cilium, Linux socket routing is accelerated {1} eBPF programs that are managed {2} the node agent."
+    gaps:
+      1:
+        answer: ["with"]
+        choices: ["with", "to", "for", "at"]
+      2:
+        answer: ["by"]
+        choices: ["by", "with", "from", "on"]
+    explanation: >
+      Use **with** for the technology/mechanism used (*accelerated with eBPF programs*) and **by** for the active agent managing them (*managed by the node agent*).
+
+  - type: gap-fill
+    instruction: "Complete the post-mortem sentence (watch out for active intransitive vs. passive transitive verbs!)."
+    text: "The packet storm {1} at 03:12 UTC right after a faulty `iptables` rule {2} to the edge routers."
+    gaps:
+      1:
+        answer: ["occurred", "happened", "started", "began"]
+        hint: "occur"
+      2:
+        answer: ["was pushed", "had been pushed"]
+        hint: "push (passive)"
+    explanation: >
+      **Occur** is intransitive and **cannot** be passive (**occurred**, NEVER *was occurred*), whereas *push* is transitive and takes the passive (**was pushed / had been pushed**).
+
+  - type: gap-fill
+    instruction: "Complete the causative structure (`have + object + V3`)."
+    text: "Before launching our payment API, we {1} our Kubernetes RBAC permissions {2} by an external security consultancy."
+    gaps:
+      1:
+        answer: ["had", "got"]
+        hint: "have"
+      2:
+        answer: ["audited", "reviewed", "pen-tested"]
+        hint: "audit"
+    explanation: >
+      **Causative Past Simple**: `had + object + past participle` (*we **had** our RBAC permissions **audited***) shows we arranged for specialists to perform the audit.
+
+  - type: gap-fill
+    instruction: "Select the best verb form for each gap in this Linux networking flow."
+    text: "When a SYN packet arrives on `eth0`, its destination IP {1} against the `PREROUTING` chain before it {2} to the local socket."
+    gaps:
+      1:
+        answer: ["is matched"]
+        choices: ["is matched", "matches", "is matching", "has matching"]
+      2:
+        answer: ["is forwarded"]
+        choices: ["is forwarded", "forwards", "be forwarded", "was forwarding"]
+    explanation: >
+      Both clauses keep the focus on the packet using **Present Simple Passive** (**is matched … is forwarded**).
+
+  - type: gap-fill
+    instruction: "Complete the retrospective statement using a Past Modal Passive."
+    text: "The credential leak {1} avoided if secrets had been injected dynamically via HashiCorp Vault."
+    gaps:
+      1:
+        answer: ["could have been", "would have been", "might have been"]
+        hint: "could / be"
+    explanation: >
+      Unreal past possibility in the passive voice uses **`could/would + have been + V3`** (**could have been** *avoided*).
+
+  - type: gap-fill
+    instruction: "Complete the incident timeline with Past Simple Passive and Past Perfect Passive."
+    text: "When the faulty pod {1} finally {2}, we realized its readiness probe {3} disabled in the Helm values file."
+    gaps:
+      1:
+        answer: ["was"]
+        hint: "be"
+      2:
+        answer: ["isolated", "evicted", "terminated"]
+        hint: "isolate"
+      3:
+        answer: ["had been", "'d been"]
+        hint: "be (earlier past)"
+    explanation: >
+      Isolating the pod is the main past event (**was isolated** — Past Simple Passive); disabling the readiness probe happened *earlier* (**had been** *disabled* — Past Perfect Passive).
+
+  # =========================================================================
+  # PART 2: TRANSFORMATION (Tasks 11–17)
+  # =========================================================================
+
+  - type: transformation
+    instruction: "Rewrite the active sentence in the Passive Voice, using the word given."
+    prompt: "Cert-manager automatically renews all TLS certificates thirty days before expiry."
+    keyword: "RENEWED"
+    prefix: "All TLS certificates"
+    suffix: "thirty days before expiry."
+    answer:
+      - "are automatically renewed by cert-manager"
+      - "are renewed automatically by cert-manager"
+      - "are automatically renewed"
+    explanation: >
+      Active Present Simple (*renews*) becomes **Present Simple Passive** (**are automatically renewed by cert-manager**).
+
+  - type: transformation
+    instruction: "Complete the second sentence in the Passive Voice using the word given."
+    prompt: "Trivy is currently scanning the base Python image for critical CVEs."
+    keyword: "BEING"
+    prefix: "The base Python image"
+    suffix: "for critical CVEs."
+    answer:
+      - "is currently being scanned"
+      - "is currently being scanned by Trivy"
+      - "is being scanned"
+      - "is being scanned by Trivy"
+    explanation: >
+      Active Present Continuous (*is scanning*) converts to **Present Continuous Passive**: `is + (currently) + being + V3` (**is currently being scanned**).
+
+  - type: transformation
+    instruction: "Complete the second sentence using a Modal Passive and the word given."
+    prompt: "Engineers must never store plaintext API tokens inside Git repositories."
+    keyword: "STORED"
+    prefix: "Plaintext API tokens"
+    suffix: "inside Git repositories."
+    answer:
+      - "must never be stored"
+    explanation: >
+      *Must never store* transforms into the modal passive **must never be stored** (`must + never + be + V3`).
+
+  - type: transformation
+    instruction: "Complete the second sentence using Present Perfect Passive and the word given."
+    prompt: "Has the platform team migrated all cron jobs to Kubernetes `CronJob` resources yet?"
+    keyword: "BEEN"
+    prefix: "Have all cron jobs"
+    suffix: "to Kubernetes `CronJob` resources yet?"
+    answer:
+      - "been migrated"
+    explanation: >
+      Present Perfect Passive question: **Have + subject + been + V3…?** (*Have all cron jobs **been migrated**…?*).
+
+  - type: transformation
+    instruction: "Complete the second sentence using the causative structure (`have something done`)."
+    prompt: "An external cloud architect reviewed our multi-region disaster recovery plan last month."
+    keyword: "HAD"
+    prefix: "We"
+    suffix: "by an external cloud architect last month."
+    answer:
+      - "had our multi-region disaster recovery plan reviewed"
+    explanation: >
+      Causative structure: **had + object + V3** (*had our multi-region disaster recovery plan reviewed*).
+
+  - type: transformation
+    instruction: "Complete the second sentence using Past Perfect Passive."
+    prompt: "Someone had deleted the `kube-dns` Deployment before I accessed the cluster."
+    keyword: "BEEN"
+    prefix: "The `kube-dns` Deployment"
+    suffix: "before I accessed the cluster."
+    answer:
+      - "had been deleted"
+      - "'d been deleted"
+    explanation: >
+      Active Past Perfect (*Someone had deleted X*) becomes **Past Perfect Passive** (*X **had been deleted***).
+
+  - type: transformation
+    instruction: "Complete the second sentence using a Past Modal Passive."
+    prompt: "It was a mistake not to rate-limit the public inference endpoint."
+    keyword: "SHOULD"
+    prefix: "The public inference endpoint"
+    suffix: "."
+    answer:
+      - "should have been rate-limited"
+    explanation: >
+      Criticizing a missing past safeguard uses **`should have been + V3`** (**should have been rate-limited**).
+
+  # =========================================================================
+  # PART 3: ERROR CORRECTION (Tasks 18–24)
+  # =========================================================================
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in this incident explanation."
+    text: "A severe network partition was occurred between `us-east-1a` and `us-east-1b`."
+    answer:
+      - "A severe network partition occurred between `us-east-1a` and `us-east-1b`."
+    explanation: >
+      **Occur** (like *happen*) is an **intransitive verb** and can never be used in the passive voice — write **occurred**, not *was occurred*.
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "Sensitive environment variables must encrypted at rest in `etcd`."
+    answer:
+      - "Sensitive environment variables must be encrypted at rest in `etcd`."
+    explanation: >
+      Modal passives always require **be** between the modal and the past participle: **must be encrypted**.
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "Right now, the new CUDA base image is scanning for vulnerabilities in our CI pipeline."
+    answer:
+      - "Right now, the new CUDA base image is being scanned for vulnerabilities in our CI pipeline."
+    explanation: >
+      An image does not scan itself — it receives the action. Use **Present Continuous Passive**: **is being scanned**.
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "Once the training dataset has validated, DVC pushes the metadata hash to Git."
+    answer:
+      - "Once the training dataset has been validated, DVC pushes the metadata hash to Git."
+    explanation: >
+      The dataset is validated by the pipeline, so Present Perfect Passive requires **been**: **has been validated**.
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "Before the rollout, we had the firewall rules approve by the network security team."
+    answer:
+      - "Before the rollout, we had the firewall rules approved by the network security team."
+    explanation: >
+      In the causative **`have + object + V3`**, use the past participle **approved**, not the base form *approve*.
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "All worker nodes were reboot automatically by `kured` after the kernel security patch."
+    answer:
+      - "All worker nodes were rebooted automatically by `kured` after the kernel security patch."
+      - "All worker nodes were automatically rebooted by `kured` after the kernel security patch."
+    explanation: >
+      Past Simple Passive requires **were + past participle (-ed)**: **were rebooted**, not *were reboot*.
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "Why the pod was evicted from the node when memory utilization was only 60%?"
+    answer:
+      - "Why was the pod evicted from the node when memory utilization was only 60%?"
+    explanation: >
+      Direct passive wh-questions must invert the auxiliary **was** and the subject: **Why + was + the pod + evicted…?**
+
+  # =========================================================================
+  # PART 4: WORD ORDER (Tasks 25–30)
+  # =========================================================================
+
+  - type: word-order
+    instruction: "Arrange the tiles to explain how Kubernetes Secrets are handled."
+    chunks: ["secrets", "are", "mounted", "into", "pods", "as", "in-memory", "`tmpfs`", "volumes"]
+    distractors: ["mounting"]
+    punctuation: "."
+    answer:
+      - "Secrets are mounted into pods as in-memory `tmpfs` volumes."
+    explanation: >
+      Present Simple Passive: **Secrets + are + mounted** (*mounting* is an active participle distractor).
+
+  - type: word-order
+    instruction: "Arrange the tiles to describe an in-progress canary rollout."
+    chunks: ["ten", "percent", "of", "live", "traffic", "is", "being", "routed", "to", "v2"]
+    distractors: ["been"]
+    punctuation: "."
+    answer:
+      - "Ten percent of live traffic is being routed to v2."
+    explanation: >
+      **Is being routed** (Present Continuous Passive) describes live traffic routing right now; *been* only follows *has/have/had*.
+
+  - type: word-order
+    instruction: "Put the words in order to state a container-security best practice."
+    chunks: ["production", "containers", "should", "never", "be", "executed", "as", "root"]
+    distractors: ["executing"]
+    punctuation: "."
+    answer:
+      - "Production containers should never be executed as root."
+    explanation: >
+      Negative modal passive: **should + never + be + V3 (executed)**.
+
+  - type: word-order
+    instruction: "Arrange the tiles into a Passive Present Perfect question."
+    chunks: ["have", "the", "new", "GPU", "drivers", "been", "installed", "on", "every", "node"]
+    punctuation: "?"
+    answer:
+      - "Have the new GPU drivers been installed on every node?"
+    explanation: >
+      Present Perfect Passive question order: **Have + subject + been + V3…?**
+
+  - type: word-order
+    instruction: "Arrange the tiles using a causative structure."
+    chunks: ["we", "got", "our", "Terraform", "modules", "reviewed", "by", "the", "security", "team"]
+    distractors: ["review"]
+    punctuation: "."
+    answer:
+      - "We got our Terraform modules reviewed by the security team."
+    explanation: >
+      Causative **`got + object + V3`** (*got our Terraform modules reviewed*).
+
+  - type: word-order
+    instruction: "Arrange the tiles into a Past Modal Passive post-mortem insight."
+    chunks: ["that", "DNS", "outage", "could", "have", "been", "caught", "by", "synthetic", "monitoring"]
+    punctuation: "."
+    answer:
+      - "That DNS outage could have been caught by synthetic monitoring."
+    explanation: >
+      Past Modal Passive: **could + have + been + V3 (caught)** + **by + agent**.
+
+  # =========================================================================
+  # PART 5: WORD FORMATION (Tasks 31–36)
+  # =========================================================================
+
+  - type: word-formation
+    instruction: "Use the word in capitals to form a word that fits the gap."
+    text: "Once model artifacts are built, they are cryptographically signed to guarantee {1} across environments."
+    gaps:
+      1:
+        base: AUTHENTIC
+        answer: ["authenticity"]
+    explanation: >
+      After the transitive verb *guarantee*, form the abstract noun `AUTHENTIC` → **authenticity**.
+
+  - type: word-formation
+    instruction: "Form the correct word from the base word in capitals."
+    text: "In Linux, privileged system calls are restricted by default through `seccomp` profile {1}."
+    gaps:
+      1:
+        base: ENFORCE
+        answer: ["enforcement"]
+    explanation: >
+      After *`seccomp` profile*, form the noun `ENFORCE` → **enforcement**.
+
+  - type: word-formation
+    instruction: "Form the correct word from the base word in capitals."
+    text: "Container images should be completely {1} — never SSH into a running container to patch files manually."
+    gaps:
+      1:
+        base: MUTATE
+        answer: ["immutable"]
+    explanation: >
+      Never patching containers in place describes *immutable infrastructure*: `MUTATE` → **immutable** (*im-* negative prefix + *-able*).
+
+  - type: word-formation
+    instruction: "Form the correct words to complete the architecture description."
+    text: "Incoming inference requests are batched {1} by Triton so GPU {2} stays above eighty percent."
+    gaps:
+      1:
+        base: DYNAMIC
+        answer: ["dynamically"]
+      2:
+        base: UTILIZE
+        answer: ["utilization", "utilisation"]
+    explanation: >
+      Modifying passive verb *are batched* requires the adverb `DYNAMIC` → **dynamically**; after *GPU* before verb *stays*, form the noun `UTILIZE` → **utilization**.
+
+  - type: word-formation
+    instruction: "Form the correct word from the base word in capitals."
+    text: "Unauthorized API calls are rejected at the edge before any backend compute resources are {1} consumed."
+    gaps:
+      1:
+        base: NECESSARY
+        answer: ["unnecessarily"]
+    explanation: >
+      Modifying *consumed* in a negative-waste context requires negative prefix *un-* + adverb suffix *-ily*: `NECESSARY` → **unnecessarily**.
+
+  - type: word-formation
+    instruction: "Form the correct word from the base word in capitals."
+    text: "After packets are decrypted at the load balancer, client IP {1} is achieved via the `PROXY` protocol header."
+    gaps:
+      1:
+        base: PRESERVE
+        answer: ["preservation"]
+    explanation: >
+      Before the passive verb *is achieved*, form the subject noun `PRESERVE` → **preservation** (*client IP preservation*).

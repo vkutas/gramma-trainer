@@ -1,0 +1,448 @@
+id: tech-interview-modals-and-indirect-questions
+title: "Modals of Deduction & Indirect Questions: Live Troubleshooting"
+description: "Formulate sharp debugging hypotheses, evaluate past operational mistakes, and ask polite clarifying questions during live technical interviews."
+level: B2
+order: 5
+notes: |
+  ## Live Troubleshooting & Clarifying Requirements
+
+  In live debugging and system-design interviews (*"Users are getting 502 Bad Gateway — how do you investigate?"*), interviewers evaluate two communication habits:
+  1. How precisely you express **certainty vs. hypothesis** with **Modal Verbs**.
+  2. How naturally you ask **clarifying questions** and state **what you want to check** using **Indirect / Embedded Questions**.
+
+  ---
+
+  ### 1. Present Modals of Deduction — Ranking Live Hypotheses
+  Form: `modal + base verb` (or `modal + be + verb-ing` for an ongoing symptom)
+  - **`must` (95% sure it IS true)**:
+    - *Port 443 is reachable, so the issue **must be** at the application or TLS layer.*
+  - **`might` / `may` / `could` (30–60% possible hypothesis)**:
+    - *CoreDNS **might be** throttling queries, or the upstream resolver **could be** unreachable.*
+    - Note: *might not / may not* = "maybe not", whereas **`couldn't` / `can't`** = "impossible"!
+  - **`can't` / `cannot` (95% sure it is IMPOSSIBLE)**:
+    - *It **can't be** a security-group block because `nc -zv` just connected successfully.* (NEVER use *mustn't be* for deduction!)
+
+  ---
+
+  ### 2. Past Modals of Deduction & Post-Mortem Critique
+  Form: `modal + have + past participle (V3)`
+  - **`must have + V3`** — logical conclusion about a past event:
+    - *Exit code `137` means the Linux kernel **must have killed** the container with `SIGKILL`.*
+  - **`might / may / could + have + V3`** — plausible past cause:
+    - *A noisy neighbor on the host **might have saturated** the NVMe disk IOPS.*
+  - **`can't / couldn't + have + V3`** — ruling out a past cause:
+    - *The cron job **can't have modified** `/etc/hosts` because the root filesystem is read-only.*
+  - **`should(n't) have + V3`** — post-mortem lesson / regret:
+    - *We **should have set** `terminationGracePeriodSeconds` higher so in-flight requests could drain.*
+  - **`needn't have + V3` vs. `didn't need to + base verb`**:
+    - *We **didn't need to rebuild** the base image* (so we probably didn't).
+    - *We **needn't have rebuilt** the base image* (we rebuilt it, then realized it wasn't necessary).
+
+  ---
+
+  ### 3. Indirect & Embedded Questions — No Subject-Auxiliary Inversion!
+  When you embed a question inside a polite opener (*Could you clarify…?*, *Do you know…?*) or a troubleshooting statement (*I'd first check…*, *Let's see…*), use **statement word order** (`subject + verb`) and drop `do / does / did`:
+  - **Wh-questions**:
+    - Direct: *What **is** our target RTO?* → Indirect: *Could you clarify **what our target RTO is**?* (NOT *what is our target RTO*)
+    - Direct: *Why **did** BGP session drop?* → Embedded: *First, I would check **why the BGP session dropped**.* (NOT *why did the BGP session drop*)
+  - **Yes/No questions** — connect with **`whether`** or **`if`**:
+    - Direct: ***Are** the GPU nodes in a single placement group?*
+    - Indirect: *Could you tell me **whether the GPU nodes are** in a single placement group?*
+
+tasks:
+  # =========================================================================
+  # PART 1: GAP-FILL (Tasks 1–10)
+  # =========================================================================
+
+  - type: gap-fill
+    instruction: "Choose the correct modal of deduction based on the debugging evidence."
+    text: "It {1} be a DNS resolution failure — I just ran `dig` inside the pod and got the right cluster IP in 2 ms."
+    gaps:
+      1:
+        answer: ["can't"]
+        choices: ["can't", "mustn't", "must", "should"]
+    explanation: >
+      To rule out a hypothesis as logically impossible, use **can't** (or *cannot / couldn't*), **never** *mustn't* (*mustn't* expresses prohibition, not deduction).
+
+  - type: gap-fill
+    instruction: "Complete the container troubleshooting deduction with a Past Modal."
+    text: "The pod terminated with exit code `137`, so it {1} exceeded its cgroup memory limit and triggered an OOMKill."
+    gaps:
+      1:
+        answer: ["must have", "must've"]
+        hint: "must (strong past deduction)"
+    explanation: >
+      Strong logical certainty about what happened in the past uses **`must have + V3`** (*must have exceeded*).
+
+  - type: gap-fill
+    instruction: "Complete the polite clarifying question using indirect question word order."
+    text: "Before I sketch the architecture, could you clarify what our target p99 latency {1}?"
+    gaps:
+      1:
+        answer: ["is"]
+        choices: ["is", "is it", "be", "does"]
+    explanation: >
+      In an indirect question (*Could you clarify what…?*), keep **statement order**: `what + subject (our target p99 latency) + verb (is)`.
+
+  - type: gap-fill
+    instruction: "Complete the live-debugging hypothesis using continuous modals."
+    text: "CPU usage looks normal, so the inference worker {1} waiting on slow S3 feature fetches."
+    gaps:
+      1:
+        answer: ["might be", "may be", "could be"]
+        hint: "might / be"
+    explanation: >
+      For a possible action happening right now, use **`might / may / could + be + verb-ing`** (*might be waiting*).
+
+  - type: gap-fill
+    instruction: "Complete the embedded yes/no troubleshooting statement."
+    text: "My first step would be to verify {1} the Linux firewall {2} dropping packets on UDP port 8472 for VXLAN."
+    gaps:
+      1:
+        answer: ["whether", "if"]
+        hint: "connector (yes/no)"
+      2:
+        answer: ["is"]
+        hint: "be"
+    explanation: >
+      Embedded yes/no questions use **whether** (or **if**) + statement order (*the Linux firewall **is** dropping*).
+
+  - type: gap-fill
+    instruction: "Complete the post-mortem lesson with the right past modal."
+    text: "Looking back, we {1} deployed a major CNI upgrade on a Friday afternoon without a staging soak test."
+    gaps:
+      1:
+        answer: ["shouldn't have", "should not have"]
+        hint: "should / not"
+    explanation: >
+      Criticizing a poor past operational decision uses **`shouldn't have + V3`** (*shouldn't have deployed*).
+
+  - type: gap-fill
+    instruction: "Choose the correct embedded clause to complete the sentence."
+    text: "`kubectl top pod` shows current memory, whereas `dmesg -T` reveals {1}."
+    gaps:
+      1:
+        answer: ["why the kernel killed the process"]
+        choices:
+          - "why the kernel killed the process"
+          - "why did the kernel kill the process"
+          - "why killed the kernel the process"
+          - "why the kernel did killed the process"
+    explanation: >
+      After *reveals*, the *why*-clause is an **embedded question**: drop *did* and use Past Simple statement order (**why the kernel killed the process**).
+
+  - type: gap-fill
+    instruction: "Complete the negative past deduction."
+    text: "That `Terraform apply` {1} touched the production VPC because my IAM role only has read-only access in prod."
+    gaps:
+      1:
+        answer: ["can't have", "cannot have", "couldn't have", "could not have"]
+        hint: "can't (impossible in the past)"
+    explanation: >
+      When a past event was logically impossible given the evidence, use **`can't have / couldn't have + V3`** (*can't have touched*).
+
+  - type: gap-fill
+    instruction: "Complete the interviewer's indirect question."
+    text: "Do you happen to know how many concurrent TCP connections a single Linux ephemeral port range {1}?"
+    gaps:
+      1:
+        answer: ["supports", "allows", "handles"]
+        hint: "support"
+    explanation: >
+      No *does* in an indirect question! Use statement word order with third-person singular **-s** (**supports**).
+
+  - type: gap-fill
+    instruction: "Select the best modal for each gap in this MLOps debugging answer."
+    text: "Model accuracy dropped overnight, which means upstream schema changes {1} broken feature normalization, so we {2} inspect the ingestion logs immediately."
+    gaps:
+      1:
+        answer: ["may have"]
+        choices: ["may have", "can have", "should", "mustn't have"]
+      2:
+        answer: ["should"]
+        choices: ["should", "might have", "could have", "would have"]
+    explanation: >
+      **May have** (*broken*) states a plausible past cause, and **should** (*inspect*) recommends the immediate next action.
+
+  # =========================================================================
+  # PART 2: TRANSFORMATION (Tasks 11–17)
+  # =========================================================================
+
+  - type: transformation
+    instruction: "Rewrite the direct question as a polite indirect question using the word given."
+    prompt: "Where does the platform store encrypted `etcd` backups?"
+    keyword: "WHERE"
+    prefix: "Could you tell me"
+    suffix: "?"
+    answer:
+      - "where the platform stores encrypted `etcd` backups"
+      - "where the platform stores encrypted etcd backups"
+    explanation: >
+      Drop auxiliary *does*, keep statement order, and add **-s** to the verb: **where the platform stores…**
+
+  - type: transformation
+    instruction: "Complete the second sentence using a Past Modal of deduction."
+    prompt: "I am certain that an expired TLS certificate caused the webhook failure."
+    keyword: "MUST"
+    prefix: "An expired TLS certificate"
+    suffix: "the webhook failure."
+    answer:
+      - "must have caused"
+      - "must've caused"
+    explanation: >
+      *I am certain + Past Simple* transforms into **`must have + V3`** (**must have caused**).
+
+  - type: transformation
+    instruction: "Rewrite the direct yes/no question as an embedded statement using the word given."
+    prompt: "Did the BGP neighbor send a `NOTIFICATION` message before resetting?"
+    keyword: "WHETHER"
+    prefix: "I would check the router logs to see"
+    suffix: "a `NOTIFICATION` message before resetting."
+    answer:
+      - "whether the BGP neighbor sent"
+      - "whether the BGP neighbor had sent"
+    explanation: >
+      Replace *Did + subject + send* with **whether + subject + Past Simple/Past Perfect** (**whether the BGP neighbor sent**).
+
+  - type: transformation
+    instruction: "Complete the second sentence using a negative modal of deduction."
+    prompt: "It is impossible that the container ran out of CPU, because throttling metrics are zero."
+    keyword: "HAVE"
+    prefix: "The container"
+    suffix: "out of CPU, because throttling metrics are zero."
+    answer:
+      - "can't have run"
+      - "cannot have run"
+      - "couldn't have run"
+      - "could not have run"
+    explanation: >
+      *It is impossible that X happened* becomes **`can't / couldn't have + V3`** (*run – ran – **run***).
+
+  - type: transformation
+    instruction: "Complete the second sentence to express post-mortem regret using the word given."
+    prompt: "Unfortunately, we didn't configure pod anti-affinity rules before a whole node went down."
+    keyword: "SHOULD"
+    prefix: "We"
+    suffix: "pod anti-affinity rules before a whole node went down."
+    answer:
+      - "should have configured"
+      - "should've configured"
+    explanation: >
+      Regretting an omitted past safeguard uses **`should have + V3`** (**should have configured**).
+
+  - type: transformation
+    instruction: "Rewrite the direct question as a polite interview clarification."
+    prompt: "How much data drift can the recommendation model tolerate?"
+    keyword: "MUCH"
+    prefix: "Do you mind clarifying how"
+    suffix: "?"
+    answer:
+      - "much data drift the recommendation model can tolerate"
+    explanation: >
+      Move modal **can** back after the subject (*the recommendation model **can** tolerate*) for indirect question order.
+
+  - type: transformation
+    instruction: "Complete the second sentence to express a plausible past hypothesis."
+    prompt: "Perhaps a transient network blip triggered the leader election in Raft."
+    keyword: "MIGHT"
+    prefix: "A transient network blip"
+    suffix: "the leader election in Raft."
+    answer:
+      - "might have triggered"
+      - "might've triggered"
+    explanation: >
+      *Perhaps + Past Simple* maps to **`might have + V3`** (**might have triggered**).
+
+  # =========================================================================
+  # PART 3: ERROR CORRECTION (Tasks 18–24)
+  # =========================================================================
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake in this candidate's clarifying question."
+    text: "Could you clarify what is the expected read-to-write ratio for this service?"
+    answer:
+      - "Could you clarify what the expected read-to-write ratio for this service is?"
+      - "Could you clarify what the expected read-to-write ratio is for this service?"
+    explanation: >
+      Indirect questions after *Could you clarify…* must **not** invert *is* and the subject: put **is** after the subject (*what the expected read-to-write ratio is*).
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "First, I would check why did the `kubelet` systemd unit fail to start."
+    answer:
+      - "First, I would check why the `kubelet` systemd unit failed to start."
+    explanation: >
+      In an embedded *why*-clause (*check why…*), drop auxiliary *did* and put the main verb into **Past Simple** (**failed**).
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "The latency spike mustn't be caused by garbage collection because this service is written in Rust."
+    answer:
+      - "The latency spike can't be caused by garbage collection because this service is written in Rust."
+      - "The latency spike cannot be caused by garbage collection because this service is written in Rust."
+      - "The latency spike couldn't be caused by garbage collection because this service is written in Rust."
+    explanation: >
+      Never use **mustn't** for logical deduction! To say something is logically impossible, use **can't / cannot / couldn't**.
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "An unauthenticated script must has deleted the staging S3 bucket last night."
+    answer:
+      - "An unauthenticated script must have deleted the staging S3 bucket last night."
+    explanation: >
+      Modal verbs (*must, might, could, should*) are **always** followed by the base infinitive **have**, never *has*, even with a singular subject.
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "Do you know whether does Envoy support HTTP/3 upstream connections out of the box?"
+    answer:
+      - "Do you know whether Envoy supports HTTP/3 upstream connections out of the box?"
+    explanation: >
+      After **whether**, remove auxiliary *does* and inflect the main verb for third-person singular (**supports**).
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "We should had enabled VPC Flow Logs before investigating the asymmetric routing bug."
+    answer:
+      - "We should have enabled VPC Flow Logs before investigating the asymmetric routing bug."
+      - "We should've enabled VPC Flow Logs before investigating the asymmetric routing bug."
+    explanation: >
+      Past modals always take **modal + have + V3** (**should have enabled**), never *should had*.
+
+  - type: error-correction
+    instruction: "Find and fix the grammatical mistake."
+    text: "Let's verify if are all GPU nodes reporting healthy ECC memory counters."
+    answer:
+      - "Let's verify if all GPU nodes are reporting healthy ECC memory counters."
+      - "Let's verify whether all GPU nodes are reporting healthy ECC memory counters."
+    explanation: >
+      Embedded *if / whether* clauses require statement order: **all GPU nodes are reporting**, not *are all GPU nodes reporting*.
+
+  # =========================================================================
+  # PART 4: WORD ORDER (Tasks 25–30)
+  # =========================================================================
+
+  - type: word-order
+    instruction: "Arrange the tiles into a polite system-design clarifying question."
+    chunks: ["could", "you", "tell", "me", "how", "many", "regions", "we", "need", "to", "support"]
+    distractors: ["do"]
+    punctuation: "?"
+    answer:
+      - "Could you tell me how many regions we need to support?"
+    explanation: >
+      Indirect question order: **Could you tell me + how many regions + subject (we) + verb (need)…?** (*do* is a distractor).
+
+  - type: word-order
+    instruction: "Arrange the tiles to state a strong past debugging deduction."
+    chunks: ["the", "pod", "must", "have", "hit", "its", "ephemeral", "storage", "limit"]
+    distractors: ["has"]
+    punctuation: "."
+    answer:
+      - "The pod must have hit its ephemeral storage limit."
+    explanation: >
+      Past deduction: **must + have + V3 (hit)**; *has* cannot follow a modal verb.
+
+  - type: word-order
+    instruction: "Put the words in order to describe your first troubleshooting check."
+    chunks: ["I", "would", "first", "verify", "whether", "the", "upstream", "target", "is", "healthy"]
+    punctuation: "."
+    answer:
+      - "I would first verify whether the upstream target is healthy."
+    explanation: >
+      Embedded yes/no check: **verify + whether + the upstream target + is + healthy**.
+
+  - type: word-order
+    instruction: "Arrange the tiles to rule out a root cause."
+    chunks: ["it", "can't", "be", "a", "firewall", "issue", "because", "ping", "is", "working"]
+    distractors: ["mustn't"]
+    punctuation: "."
+    answer:
+      - "It can't be a firewall issue because ping is working."
+    explanation: >
+      Negative logical deduction uses **can't be**, whereas *mustn't* is a distractor.
+
+  - type: word-order
+    instruction: "Arrange the tiles into an embedded root-cause statement."
+    chunks: ["`strace`", "showed", "why", "the", "daemon", "was", "hanging", "on", "startup"]
+    punctuation: "."
+    answer:
+      - "`strace` showed why the daemon was hanging on startup."
+    explanation: >
+      After *showed*, use statement word order: **why + the daemon + was hanging**.
+
+  - type: word-order
+    instruction: "Arrange the tiles to express a post-mortem recommendation."
+    chunks: ["we", "should", "have", "tested", "schema", "migrations", "against", "production-sized", "snapshots"]
+    distractors: ["had"]
+    punctuation: "."
+    answer:
+      - "We should have tested schema migrations against production-sized snapshots."
+    explanation: >
+      Post-mortem critique: **should + have + V3 (tested)** (*had* is a distractor).
+
+  # =========================================================================
+  # PART 5: WORD FORMATION (Tasks 31–36)
+  # =========================================================================
+
+  - type: word-formation
+    instruction: "Use the word in capitals to form a word that fits the gap."
+    text: "Before jumping into solutions, always ask questions to eliminate any {1} in the system requirements."
+    gaps:
+      1:
+        base: AMBIGUOUS
+        answer: ["ambiguity", "ambiguities"]
+    explanation: >
+      After *any*, form the noun `AMBIGUOUS` → **ambiguity** (*eliminate any ambiguity*).
+
+  - type: word-formation
+    instruction: "Form the correct word from the base word in capitals."
+    text: "High tail latency might be a symptom of severe lock {1} inside the shared database table."
+    gaps:
+      1:
+        base: CONTEND
+        answer: ["contention"]
+    explanation: >
+      In systems troubleshooting, threads competing for locks cause *lock contention*: `CONTEND` → **contention**.
+
+  - type: word-formation
+    instruction: "Form the correct word from the base word in capitals."
+    text: "Without distributed tracing headers, correlating timeouts across twenty microservices is nearly {1}."
+    gaps:
+      1:
+        base: POSSIBLE
+        answer: ["impossible"]
+    explanation: >
+      *Without distributed tracing headers* signals a negative meaning: `POSSIBLE` → **impossible**.
+
+  - type: word-formation
+    instruction: "Form the correct words to complete the troubleshooting insight."
+    text: "Good {1} allows an on-call engineer to narrow down {2} behavior in minutes rather than hours."
+    gaps:
+      1:
+        base: OBSERVE
+        answer: ["observability"]
+      2:
+        base: ANOMALY
+        answer: ["anomalous"]
+    explanation: >
+      Gap 1 needs the technical noun `OBSERVE` → **observability**; Gap 2 needs an adjective before *behavior*: `ANOMALY` → **anomalous**.
+
+  - type: word-formation
+    instruction: "Form the correct word from the base word in capitals."
+    text: "My initial {1} is that kube-proxy `iptables` synchronization is lagging behind rapid pod churn."
+    gaps:
+      1:
+        base: ASSUME
+        answer: ["assumption"]
+    explanation: >
+      After *My initial*, form the singular noun `ASSUME` → **assumption**.
+
+  - type: word-formation
+    instruction: "Form the correct word from the base word in capitals."
+    text: "If two availability zones lose connectivity, split-brain writes must be {1} prevented by quorum."
+    gaps:
+      1:
+        base: STRICT
+        answer: ["strictly"]
+    explanation: >
+      Modifying the passive participle *prevented* requires the adverb `STRICT` → **strictly**.

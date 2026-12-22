@@ -53,9 +53,9 @@
     container.appendChild(line);
     container._tfInput = input;
 
-    if (options.instantCheck && !options.readOnly) {
+    if (options.onChange && !options.readOnly) {
       input.addEventListener("input", function () {
-        if (options.onChange) options.onChange();
+        options.onChange();
       });
     }
   };

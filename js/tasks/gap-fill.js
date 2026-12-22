@@ -42,15 +42,15 @@
     wrapper.innerHTML = html;
     container.appendChild(wrapper);
 
-    if (options.instantCheck && !options.readOnly) {
+    if (options.onChange && !options.readOnly) {
       wrapper.querySelectorAll(".gap-fill-input").forEach(function (input) {
         input.addEventListener("input", function () {
-          if (options.onChange) options.onChange();
+          options.onChange();
         });
       });
       wrapper.querySelectorAll(".gap-fill-select").forEach(function (select) {
         select.addEventListener("change", function () {
-          if (options.onChange) options.onChange();
+          options.onChange();
         });
       });
     }

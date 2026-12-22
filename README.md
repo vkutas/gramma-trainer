@@ -111,6 +111,24 @@ Multi-gap form with dropdowns:
         answer: [decision]
 ```
 
+## AI Agent Skill
+
+This repository includes a self-contained Agent Skill (`skills/gramma-trainer-modules/`) that teaches AI coding agents how to author and validate Gramma Trainer YAML modules even when this repository is not present.
+
+Install with `npx skills`:
+
+```bash
+npx skills add /path/to/gramma-trainer --skill gramma-trainer-modules
+```
+
+Or install offline with the bundled script (supports `claude`, `codex`, `opencode`, `cherry`, `all`, or `--dir <path>`):
+
+```bash
+./scripts/install-skill.sh claude codex opencode cherry
+```
+
+See [`skills/gramma-trainer-modules/README.md`](skills/gramma-trainer-modules/README.md) for full installation options and standalone validator usage.
+
 ## File Layout
 
 ```
@@ -139,6 +157,10 @@ gramma-trainer/
 │   │   ├── runner.js
 │   │   └── results.js
 │   └── app.js              # Main controller & routing
+├── skills/
+│   └── gramma-trainer-modules/  # Standalone AI Agent Skill + YAML validator
+├── scripts/
+│   └── install-skill.sh    # Offline installer for Claude Code, Codex, OpenCode & Cherry Studio
 └── examples/               # Sample grammar modules
 ```
 
